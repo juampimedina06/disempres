@@ -172,7 +172,7 @@ export function App() {
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
         {/* Sticky Liquid Glass Top Header */}
         <header className="no-print print:hidden liquid-glass sticky top-0 z-30 rounded-none border-0 border-b border-white/[0.10]">
-          <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
+          <div className="flex w-full items-center justify-between gap-4 px-4 py-3.5 sm:px-8 xl:px-10">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
@@ -221,7 +221,7 @@ export function App() {
         </header>
 
         {/* Main Workspace */}
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-8 sm:py-10 print:max-w-none print:px-0 print:py-0">
+        <main className="w-full flex-1 px-4 py-6 sm:px-8 sm:py-10 xl:px-10 print:max-w-none print:px-0 print:py-0">
           {renderActiveModule()}
 
           {/* Workflow Stepper Footer Navigation */}
