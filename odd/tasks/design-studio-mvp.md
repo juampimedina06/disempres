@@ -22,12 +22,12 @@ When starting a brand, web product, or mobile app, design decisions (identity, t
 
 ## Tasks
 
-- [ ] **T1 — Project scaffold & studio foundation**
+- [x] **T1 — Project scaffold & studio foundation**
   - **Route**: `delegated` (Model: `flash`) — Writer trigger (multi-file scaffold).
   - **Scope**: Initialize Vite + React + TypeScript + Tailwind CSS v4 + Vitest + Lucide React, configure `tsconfig.json`, `vite.config.ts`, `vitest`, base editorial dark-studio CSS theme, and clean directory layout (`src/types`, `src/data`, `src/utils`, `src/store`, `src/components`, `src/modules`).
-  - **Acceptance Criteria**: `npm run typecheck`, `npm test`, and `npm run build` succeed cleanly.
-  - **Commit**: _pending_
-  - **RDD Assessment**: _pending_
+  - **Acceptance Criteria**: `npm run typecheck`, `npm test`, and `npm run build` succeed cleanly. (Verified: all PASS)
+  - **Commit**: `0064bb6` (`chore(scaffold): initialize vite react typescript tailwind and vitest studio`)
+  - **RDD Assessment**: `unavailable` (antigravity runtime is not eligible for immutable receipt review; ordinary checks verified)
 
 - [ ] **T2 — Domain schema, WCAG contrast engine, templates & exporters**
   - **Route**: `delegated` (Model: `pro`) — Writer trigger (architectural core across multiple files).
