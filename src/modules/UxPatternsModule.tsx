@@ -122,21 +122,21 @@ function getTouchTargetAssessment(px: number): {
   if (px < 44) {
     return {
       label: "Debajo del mínimo recomendado (44 px)",
-      badgeClass: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-      boxClass: "border-amber-400/60 bg-amber-500/15 text-amber-200",
+      badgeClass: "border-amber-400/30 bg-amber-400/10 text-amber-300",
+      boxClass: "border-amber-400/60 bg-amber-400/15 text-amber-200",
     };
   }
   if (px < 48) {
     return {
       label: "Cumple iOS HIG (44 px)",
-      badgeClass: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-      boxClass: "border-sky-400/60 bg-sky-500/15 text-sky-200",
+      badgeClass: "border-sky-400/30 bg-sky-400/10 text-sky-300",
+      boxClass: "border-sky-400/60 bg-sky-400/15 text-sky-200",
     };
   }
   return {
     label: "Cumple iOS HIG (44 px) y Material 3 (48 px)",
-    badgeClass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-    boxClass: "border-emerald-400/60 bg-emerald-500/15 text-emerald-200",
+    badgeClass: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
+    boxClass: "border-emerald-400/60 bg-emerald-400/15 text-emerald-200",
   };
 }
 
@@ -191,32 +191,35 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
   };
 
   const currentTouchTarget = project.platformSpecs.mobile.minTouchTargetPx;
-  const clampedPreviewSize = Math.max(24, Math.min(64, currentTouchTarget || 44));
+  const clampedPreviewSize = Math.max(
+    24,
+    Math.min(64, currentTouchTarget || 44),
+  );
   const touchAssessment = getTouchTargetAssessment(currentTouchTarget);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-2">
       {/* Section 1: Shared UX Patterns */}
       <SectionCard
         title="Patrones UX Compartidos"
         description="Reglas transversales de interacción, estados del sistema y retroalimentación que garantizan coherencia en todo el producto."
         badge={
-          <span className="inline-flex items-center rounded-full border border-[#232a3a] bg-[#1c2230] px-2.5 py-0.5 font-mono text-xs tabular-nums text-slate-300">
+          <span className="inline-flex items-center rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] tabular-nums text-zinc-300">
             {filledUxCount}/{UX_PATTERN_FIELDS.length} definidos
           </span>
         }
       >
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
           {UX_PATTERN_FIELDS.map((field) => {
             const Icon = field.icon;
             const inputId = `ux-pattern-${field.key}`;
             return (
               <div
                 key={field.key}
-                className="rounded-xl border border-[#232a3a] bg-[#0e1118] p-4"
+                className="border-t border-white/[0.08] pt-4"
               >
-                <div className="mb-2 flex items-start gap-2.5">
-                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#232a3a] bg-[#161b26] text-indigo-400">
+                <div className="mb-2.5 flex items-start gap-2.5">
+                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border border-white/[0.10] bg-white/[0.04] text-zinc-300">
                     <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                   </div>
                   <FieldLabel
@@ -242,13 +245,13 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
       </SectionCard>
 
       {/* Section 2: Platform Specs Overview */}
-      <div className="space-y-4">
-        <div className="flex flex-col gap-2 rounded-2xl border border-[#232a3a] bg-[#131720]/80 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="pt-4">
+        <div className="liquid-glass-subtle flex flex-col gap-2.5 rounded-[6px] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-sm font-semibold tracking-tight text-slate-100">
+            <h2 className="text-sm font-semibold tracking-tight text-zinc-100">
               Especificaciones por Plataforma
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-zinc-400">
               Destacamos automáticamente las especificaciones según el alcance
               activo del proyecto. Puedes expandir cualquier plataforma para
               editarla en detalle.
@@ -265,21 +268,17 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
         <SectionCard
           title="Especificaciones Web"
           description="Retícula, puntos de ruptura responsivos, interacción con puntero/teclado y compatibilidad de navegadores."
-          className={
-            hasWebScope
-              ? "border-sky-500/35 ring-1 ring-sky-500/15"
-              : "opacity-85"
-          }
+          className={hasWebScope ? "" : "opacity-80"}
           badge={
             <div className="flex flex-wrap items-center gap-2">
               <ScopeBadge scope="web" size="sm" />
               {hasWebScope ? (
-                <span className="inline-flex items-center gap-1 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-medium text-sky-300">
+                <span className="inline-flex items-center gap-1 rounded-[3px] border border-sky-400/30 bg-sky-400/10 px-2 py-0.5 text-[11px] font-medium text-sky-300">
                   <Monitor className="h-3 w-3" aria-hidden="true" />
                   Prioritario por alcance
                 </span>
               ) : (
-                <span className="inline-flex items-center rounded-full border border-[#232a3a] bg-[#1c2230] px-2.5 py-0.5 text-[11px] font-medium text-slate-400">
+                <span className="inline-flex items-center rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-zinc-400">
                   Alcance inactivo
                 </span>
               )}
@@ -290,7 +289,7 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
               <button
                 type="button"
                 onClick={() => setExpandInactiveWeb((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#232a3a] bg-[#0b0d12] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-[#334155] hover:text-slate-100"
+                className="liquid-glass-btn inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
                 aria-expanded={isWebExpanded}
               >
                 {isWebExpanded ? (
@@ -309,7 +308,7 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
           }
         >
           {isWebExpanded ? (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
               <div>
                 <FieldLabel
                   htmlFor="web-breakpoints"
@@ -379,13 +378,13 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-[#232a3a] bg-[#0b0d12]/70 px-4 py-3 text-xs text-slate-400">
+            <div className="flex items-center gap-2.5 rounded-[4px] border border-dashed border-white/[0.12] bg-white/[0.02] px-4 py-3 text-xs text-zinc-400">
               <Globe
-                className="h-4 w-4 shrink-0 text-slate-500"
+                className="h-4 w-4 shrink-0 text-zinc-500"
                 aria-hidden="true"
               />
               <span>
-                El alcance <strong className="text-slate-300">Web</strong> no
+                El alcance <strong className="text-zinc-200">Web</strong> no
                 está activo en Brief y Alcance. Expande esta sección si deseas
                 documentar igualmente reglas de escritorio.
               </span>
@@ -397,21 +396,17 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
         <SectionCard
           title="Especificaciones Móviles"
           description="Guías nativas iOS y Android, área táctil mínima verificada, áreas seguras, ergonomía del pulgar y gestos."
-          className={
-            hasAppScope
-              ? "border-emerald-500/35 ring-1 ring-emerald-500/15"
-              : "opacity-85"
-          }
+          className={hasAppScope ? "" : "opacity-80"}
           badge={
             <div className="flex flex-wrap items-center gap-2">
               <ScopeBadge scope="app" size="sm" />
               {hasAppScope ? (
-                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                <span className="inline-flex items-center gap-1 rounded-[3px] border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300">
                   <Smartphone className="h-3 w-3" aria-hidden="true" />
                   Prioritario por alcance
                 </span>
               ) : (
-                <span className="inline-flex items-center rounded-full border border-[#232a3a] bg-[#1c2230] px-2.5 py-0.5 text-[11px] font-medium text-slate-400">
+                <span className="inline-flex items-center rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-zinc-400">
                   Alcance inactivo
                 </span>
               )}
@@ -422,7 +417,7 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
               <button
                 type="button"
                 onClick={() => setExpandInactiveMobile((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#232a3a] bg-[#0b0d12] px-3 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-[#334155] hover:text-slate-100"
+                className="liquid-glass-btn inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
                 aria-expanded={isMobileExpanded}
               >
                 {isMobileExpanded ? (
@@ -441,17 +436,17 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
           }
         >
           {isMobileExpanded ? (
-            <div className="space-y-5">
+            <div className="space-y-6">
               {/* Touch Target Ruler + Numeric Input */}
-              <div className="rounded-xl border border-[#232a3a] bg-[#0e1118] p-4">
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="border-b border-white/[0.08] pb-6">
+                <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
                   <div className="min-w-0 flex-1">
                     <FieldLabel
                       htmlFor="mobile-min-touch-target"
                       label="Área táctil mínima (px)"
                       hint="Estándar mínimo para botones, iconos interactivos y controles en pantalla táctil."
                     />
-                    <div className="mt-2 flex flex-wrap items-center gap-2.5">
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
                       <div className="w-28">
                         <StudioInput
                           id="mobile-min-touch-target"
@@ -488,10 +483,10 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
                               updateMobileSpec({ minTouchTargetPx: preset.px })
                             }
                             aria-pressed={isSelected}
-                            className={`rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
+                            className={`rounded-[4px] border px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
                               isSelected
-                                ? "border-indigo-500/60 bg-indigo-500/15 text-indigo-200"
-                                : "border-[#232a3a] bg-[#131720] text-slate-300 hover:border-[#334155]"
+                                ? "border-white/35 bg-white/[0.10] text-white"
+                                : "border-white/[0.10] bg-white/[0.03] text-zinc-400 hover:border-white/[0.20] hover:text-zinc-200"
                             }`}
                           >
                             {preset.label}
@@ -501,40 +496,46 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
                     </div>
                   </div>
 
-                  {/* Visual 44px / 48px Touch-Target Ruler Badge */}
-                  <div className="flex items-center gap-4 rounded-xl border border-[#232a3a] bg-[#0b0d12] px-4 py-3">
+                  {/* Visual 44px / 48px Touch-Target Ruler Preview Frame */}
+                  <div className="liquid-glass flex items-center gap-4 rounded-[6px] px-4 py-3.5">
                     <div className="flex flex-col items-center gap-1">
                       <div
-                        className={`relative flex items-center justify-center rounded-lg border-2 border-dashed transition-all ${touchAssessment.boxClass}`}
+                        className={`relative flex items-center justify-center rounded-[4px] border-2 border-dashed transition-all ${touchAssessment.boxClass}`}
                         style={{
                           width: `${clampedPreviewSize}px`,
                           height: `${clampedPreviewSize}px`,
                         }}
                         aria-label={`Vista previa proporcional de objetivo táctil de ${currentTouchTarget} píxeles`}
                       >
-                        <Hand className="h-4 w-4 opacity-80" aria-hidden="true" />
+                        <Hand
+                          className="h-4 w-4 opacity-80"
+                          aria-hidden="true"
+                        />
                       </div>
-                      <span className="font-mono text-[10px] tabular-nums text-slate-400">
+                      <span className="font-mono text-[10px] tabular-nums text-zinc-400">
                         {currentTouchTarget}×{currentTouchTarget} px
                       </span>
                     </div>
 
                     <div className="space-y-1.5">
                       <span
-                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${touchAssessment.badgeClass}`}
+                        className={`inline-flex items-center rounded-[3px] border px-2 py-0.5 text-[11px] font-medium ${touchAssessment.badgeClass}`}
                       >
                         {touchAssessment.label}
                       </span>
-                      <p className="text-[11px] text-slate-400">
-                        Referencia: <span className="font-mono text-slate-300">44 px</span> iOS ·{" "}
-                        <span className="font-mono text-slate-300">48 px</span> Android
+                      <p className="text-[11px] text-zinc-400">
+                        Referencia:{" "}
+                        <span className="font-mono text-zinc-200">44 px</span>{" "}
+                        iOS ·{" "}
+                        <span className="font-mono text-zinc-200">48 px</span>{" "}
+                        Android
                       </p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
                 <div>
                   <FieldLabel
                     htmlFor="mobile-os-guidelines"
@@ -605,13 +606,13 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-[#232a3a] bg-[#0b0d12]/70 px-4 py-3 text-xs text-slate-400">
+            <div className="flex items-center gap-2.5 rounded-[4px] border border-dashed border-white/[0.12] bg-white/[0.02] px-4 py-3 text-xs text-zinc-400">
               <Smartphone
-                className="h-4 w-4 shrink-0 text-slate-500"
+                className="h-4 w-4 shrink-0 text-zinc-500"
                 aria-hidden="true"
               />
               <span>
-                El alcance <strong className="text-slate-300">App</strong> no
+                El alcance <strong className="text-zinc-200">App</strong> no
                 está activo en Brief y Alcance. Expande esta sección si deseas
                 documentar igualmente especificaciones móviles.
               </span>

@@ -99,17 +99,17 @@ const SCREEN_STATUS_META: Record<
   pending: {
     label: "Pendiente",
     badgeClasses:
-      "border-amber-500/35 bg-amber-500/10 text-amber-300 print:border-amber-600/40 print:bg-amber-50 print:text-amber-800",
+      "border-amber-400/30 bg-amber-400/[0.08] text-amber-200 print:border-amber-600/40 print:bg-amber-50 print:text-amber-800",
   },
   defined: {
     label: "Definida",
     badgeClasses:
-      "border-sky-500/35 bg-sky-500/10 text-sky-300 print:border-sky-600/40 print:bg-sky-50 print:text-sky-800",
+      "border-sky-400/30 bg-sky-400/[0.08] text-sky-200 print:border-sky-600/40 print:bg-sky-50 print:text-sky-800",
   },
   validated: {
     label: "Validada",
     badgeClasses:
-      "border-emerald-500/35 bg-emerald-500/10 text-emerald-300 print:border-emerald-600/40 print:bg-emerald-50 print:text-emerald-800",
+      "border-emerald-400/30 bg-emerald-400/[0.08] text-emerald-200 print:border-emerald-600/40 print:bg-emerald-50 print:text-emerald-800",
   },
 };
 
@@ -175,13 +175,13 @@ function formatUpdatedDate(isoDate: string): string {
 function getContrastBadgeClasses(grade: ContrastGrade): string {
   switch (grade) {
     case "AAA":
-      return "border-emerald-500/40 bg-emerald-500/15 text-emerald-300 print:border-emerald-700/40 print:bg-emerald-50 print:text-emerald-800";
+      return "border-emerald-400/35 bg-emerald-400/[0.10] text-emerald-200 print:border-emerald-700/40 print:bg-emerald-50 print:text-emerald-800";
     case "AA":
-      return "border-sky-500/40 bg-sky-500/15 text-sky-300 print:border-sky-700/40 print:bg-sky-50 print:text-sky-800";
+      return "border-sky-400/35 bg-sky-400/[0.10] text-sky-200 print:border-sky-700/40 print:bg-sky-50 print:text-sky-800";
     case "AA Large":
-      return "border-amber-500/40 bg-amber-500/15 text-amber-300 print:border-amber-700/40 print:bg-amber-50 print:text-amber-800";
+      return "border-amber-400/35 bg-amber-400/[0.10] text-amber-200 print:border-amber-700/40 print:bg-amber-50 print:text-amber-800";
     case "Fail":
-      return "border-rose-500/40 bg-rose-500/15 text-rose-300 print:border-rose-700/40 print:bg-rose-50 print:text-rose-800";
+      return "border-rose-400/35 bg-rose-400/[0.10] text-rose-200 print:border-rose-700/40 print:bg-rose-50 print:text-rose-800";
   }
 }
 
@@ -245,21 +245,21 @@ function BibleSectionHeader({
   onNavigate,
 }: BibleSectionHeaderProps) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-3 border-b border-[#232a3a] pb-4 print:border-slate-200">
+    <div className="mb-6 flex flex-wrap items-start justify-between gap-3 border-b border-white/[0.08] pb-4 print:border-slate-200">
       <div className="flex items-start gap-3">
-        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 print:border-slate-300 print:bg-slate-100 print:text-slate-700">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] border border-white/[0.12] bg-white/[0.04] text-zinc-200 print:border-slate-300 print:bg-slate-100 print:text-slate-700">
           <Icon className="h-4 w-4" aria-hidden="true" />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-semibold text-indigo-400 print:text-slate-500">
+            <span className="font-mono text-xs font-semibold text-zinc-400 print:text-slate-500">
               {number}
             </span>
-            <h2 className="text-lg font-semibold tracking-tight text-slate-100 print:text-slate-900">
+            <h2 className="text-lg font-semibold tracking-tight text-zinc-100 print:text-slate-900">
               {title}
             </h2>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400 print:text-slate-600">
+          <p className="mt-0.5 text-xs text-zinc-400 print:text-slate-600">
             {subtitle}
           </p>
         </div>
@@ -268,7 +268,7 @@ function BibleSectionHeader({
       <button
         type="button"
         onClick={() => onNavigate(editTarget)}
-        className="no-print print:hidden inline-flex items-center gap-1.5 rounded-lg border border-[#232a3a] bg-[#0b0d12] px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-indigo-500/40 hover:bg-[#1c2230] hover:text-indigo-200"
+        className="no-print print:hidden liquid-glass-btn inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 text-xs font-medium"
       >
         <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Editar</span>
@@ -316,12 +316,12 @@ function PaletteSpecimen({ title, palette }: PaletteSpecimenProps) {
   ];
 
   return (
-    <div className="print-avoid-break rounded-xl border border-[#232a3a] bg-[#0b0d12]/80 p-4 print:border-slate-200 print:bg-slate-50/50">
+    <div className="print-avoid-break border-t border-white/[0.08] pt-5 print:border-slate-200">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h4 className="text-sm font-semibold text-slate-100 print:text-slate-900">
+        <h4 className="text-sm font-semibold text-zinc-100 print:text-slate-900">
           {title}
         </h4>
-        <span className="font-mono text-[11px] text-slate-400 print:text-slate-500">
+        <span className="font-mono text-[11px] text-zinc-400 print:text-slate-500">
           14 tokens
         </span>
       </div>
@@ -332,17 +332,17 @@ function PaletteSpecimen({ title, palette }: PaletteSpecimenProps) {
           return (
             <div
               key={key}
-              className="overflow-hidden rounded-lg border border-[#232a3a] bg-[#131720] print:border-slate-200 print:bg-white"
+              className="overflow-hidden rounded-[4px] border border-white/[0.10] bg-white/[0.02] print:border-slate-200 print:bg-white"
             >
               <div
-                className="h-10 w-full border-b border-[#232a3a]/60 print:border-slate-200"
+                className="h-10 w-full border-b border-white/[0.08] print:border-slate-200"
                 style={{ backgroundColor: hex }}
               />
               <div className="p-2">
-                <div className="truncate text-[11px] font-medium text-slate-200 print:text-slate-800">
+                <div className="truncate text-[11px] font-medium text-zinc-200 print:text-slate-800">
                   {label}
                 </div>
-                <div className="font-mono text-[10px] uppercase text-slate-400 print:text-slate-500">
+                <div className="font-mono text-[10px] uppercase text-zinc-400 print:text-slate-500">
                   {hex}
                 </div>
               </div>
@@ -351,37 +351,40 @@ function PaletteSpecimen({ title, palette }: PaletteSpecimenProps) {
         })}
       </div>
 
-      <div className="mt-4 border-t border-[#232a3a]/80 pt-3 print:border-slate-200">
-        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 print:text-slate-600">
-          <ShieldCheck className="h-3.5 w-3.5 text-indigo-400 print:text-slate-600" aria-hidden="true" />
+      <div className="mt-4 border-t border-white/[0.06] pt-3 print:border-slate-200">
+        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-600">
+          <ShieldCheck
+            className="h-3.5 w-3.5 text-zinc-300 print:text-slate-600"
+            aria-hidden="true"
+          />
           <span>Resumen de contraste WCAG 2.1</span>
         </div>
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3">
           {contrastPairs.map((pair) => {
             const evaluation = evaluateContrast(pair.fg, pair.bg);
             return (
               <div
                 key={pair.label}
-                className="flex items-center justify-between gap-2 rounded-lg border border-[#232a3a] bg-[#131720] px-2.5 py-2 print:border-slate-200 print:bg-white"
+                className="flex items-center justify-between gap-2 border-b border-white/[0.06] py-2 print:border-slate-200"
               >
                 <div className="flex min-w-0 items-center gap-2">
                   <span
-                    className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-white/10 text-[10px] font-bold"
+                    className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[3px] border border-white/15 text-[10px] font-bold"
                     style={{ backgroundColor: pair.bg, color: pair.fg }}
                     aria-hidden="true"
                   >
                     Aa
                   </span>
-                  <span className="truncate text-xs text-slate-300 print:text-slate-700">
+                  <span className="truncate text-xs text-zinc-300 print:text-slate-700">
                     {pair.label}
                   </span>
                 </div>
                 <div className="flex shrink-0 items-center gap-1.5">
-                  <span className="font-mono text-[11px] tabular-nums text-slate-400 print:text-slate-600">
+                  <span className="font-mono text-[11px] tabular-nums text-zinc-400 print:text-slate-600">
                     {evaluation.ratio.toFixed(2)}:1
                   </span>
                   <span
-                    className={`rounded-full border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${getContrastBadgeClasses(evaluation.grade)}`}
+                    className={`rounded-[3px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${getContrastBadgeClasses(evaluation.grade)}`}
                   >
                     {evaluation.grade}
                   </span>
@@ -600,12 +603,12 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
 
   return (
     <div className="space-y-6">
-      {/* Export Action Bar (Hidden in Print) */}
-      <div className="no-print print:hidden rounded-2xl border border-[#232a3a] bg-[#131720] p-4 shadow-lg shadow-black/20 sm:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          {/* View Toggle */}
+      {/* Floating / Sticky Liquid Glass Export Action Bar (Hidden in Print) */}
+      <div className="no-print print:hidden liquid-glass sticky top-3 z-20 rounded-[6px] p-3.5 sm:p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {/* Segmented View Toggle */}
           <div
-            className="inline-flex rounded-xl border border-[#232a3a] bg-[#0b0d12] p-1"
+            className="inline-flex shrink-0 rounded-[4px] border border-white/[0.10] bg-black/30 p-0.5"
             role="tablist"
             aria-label="Modo de visualización de la Design Bible"
           >
@@ -614,13 +617,13 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               role="tab"
               aria-selected={viewMode === "document"}
               onClick={() => setViewMode("document")}
-              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] px-3 py-1.5 text-xs font-medium transition-colors ${
                 viewMode === "document"
-                  ? "bg-indigo-500/20 text-indigo-200 ring-1 ring-inset ring-indigo-500/40"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-white/[0.12] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                  : "text-zinc-400 hover:text-zinc-200"
               }`}
             >
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <BookOpen className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Vista Documento Visual</span>
             </button>
             <button
@@ -628,13 +631,13 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               role="tab"
               aria-selected={viewMode === "code"}
               onClick={() => setViewMode("code")}
-              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] px-3 py-1.5 text-xs font-medium transition-colors ${
                 viewMode === "code"
-                  ? "bg-indigo-500/20 text-indigo-200 ring-1 ring-inset ring-indigo-500/40"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-white/[0.12] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]"
+                  : "text-zinc-400 hover:text-zinc-200"
               }`}
             >
-              <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+              <Code2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Vista Código Exportable</span>
             </button>
           </div>
@@ -644,20 +647,20 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
             <button
               type="button"
               onClick={() => handleCopy(markdownContent, "bar-md")}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-colors ${
+              className={
                 copiedAction === "bar-md"
-                  ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-200"
-                  : "border-indigo-500/40 bg-indigo-500/20 text-indigo-100 hover:bg-indigo-500/30"
-              }`}
+                  ? "inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-emerald-400/40 bg-emerald-400/15 px-3 py-1.5 text-xs font-medium text-emerald-200 transition-colors"
+                  : "liquid-glass-btn-primary inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
+              }
             >
               {copiedAction === "bar-md" ? (
                 <>
-                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>Copiado</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>Copiar Markdown (IA-Ready)</span>
                 </>
               )}
@@ -666,36 +669,36 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
             <button
               type="button"
               onClick={handleDownloadMarkdown}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#232a3a] bg-[#0b0d12] px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-[#334155] hover:bg-[#1c2230]"
+              className="liquid-glass-btn inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
             >
-              <Download className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true" />
               <span>Descargar .md</span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadCss}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#232a3a] bg-[#0b0d12] px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-[#334155] hover:bg-[#1c2230]"
+              className="liquid-glass-btn inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
             >
-              <FileCode2 className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
+              <FileCode2 className="h-3.5 w-3.5 shrink-0 text-sky-300/85" aria-hidden="true" />
               <span>CSS Tokens (.css)</span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadJson}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#232a3a] bg-[#0b0d12] px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-[#334155] hover:bg-[#1c2230]"
+              className="liquid-glass-btn inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
             >
-              <FileJson className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
+              <FileJson className="h-3.5 w-3.5 shrink-0 text-amber-300/85" aria-hidden="true" />
               <span>Backup .json</span>
             </button>
 
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#232a3a] bg-[#0b0d12] px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-[#334155] hover:bg-[#1c2230]"
+              className="liquid-glass-btn inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
             >
-              <Printer className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+              <Printer className="h-3.5 w-3.5 shrink-0 text-emerald-300/85" aria-hidden="true" />
               <span>Imprimir / Guardar PDF</span>
             </button>
           </div>
@@ -704,9 +707,9 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
 
       {/* Exportable Code Preview Mode */}
       {viewMode === "code" ? (
-        <div className="no-print print:hidden rounded-2xl border border-[#232a3a] bg-[#131720] p-5 shadow-lg shadow-black/20 sm:p-6">
-          <div className="mb-4 flex flex-col gap-3 border-b border-[#232a3a] pb-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
+        <div className="no-print print:hidden liquid-glass-subtle rounded-[6px] p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+            <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
                   { id: "markdown", label: "Markdown (.md)", icon: FileText },
@@ -721,40 +724,40 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => setCodeFormat(tab.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-colors ${
                       isActive
-                        ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-200"
-                        : "border-[#232a3a] bg-[#0b0d12] text-slate-400 hover:text-slate-200"
+                        ? "border-white/35 bg-white/[0.10] text-white"
+                        : "border-white/[0.08] bg-white/[0.02] text-zinc-400 hover:border-white/[0.18] hover:text-zinc-200"
                     }`}
                   >
-                    <TabIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                    <TabIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>{tab.label}</span>
                   </button>
                 );
               })}
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="font-mono text-[11px] tabular-nums text-slate-500">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[11px] tabular-nums text-zinc-400">
                 {activeCodeOutput.content.split("\n").length} líneas
               </span>
               <button
                 type="button"
                 onClick={() => handleCopy(activeCodeOutput.content, "code")}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={
                   copiedAction === "code"
-                    ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-200"
-                    : "border-[#232a3a] bg-[#0b0d12] text-slate-200 hover:bg-[#1c2230]"
-                }`}
+                    ? "inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border border-emerald-400/40 bg-emerald-400/15 px-3 py-1.5 text-xs font-medium text-emerald-200 transition-colors"
+                    : "liquid-glass-btn inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
+                }
               >
                 {copiedAction === "code" ? (
                   <>
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Copiado</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Copiar {activeCodeOutput.label}</span>
                   </>
                 )}
@@ -768,31 +771,31 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                     activeCodeOutput.mimeType,
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-xs font-medium text-indigo-200 transition-colors hover:bg-indigo-500/25"
+                className="liquid-glass-btn-primary inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
               >
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>Descargar</span>
               </button>
             </div>
           </div>
 
-          <pre className="max-h-[68vh] overflow-auto rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4 font-mono text-xs leading-relaxed text-slate-200">
+          <pre className="max-h-[68vh] overflow-auto rounded-[4px] border border-white/[0.08] bg-black/45 p-4 font-mono text-xs leading-relaxed text-zinc-200">
             <code>{activeCodeOutput.content}</code>
           </pre>
         </div>
       ) : (
         /* Visual Document Mode (Print-friendly executive specification) */
-        <article className="space-y-6 print:space-y-5">
-          {/* Executive Cover Header */}
-          <header className="print-surface rounded-2xl border border-[#232a3a] bg-gradient-to-br from-[#131720] via-[#131720] to-[#1a2030] p-6 shadow-xl shadow-black/25 sm:p-8 print:rounded-xl print:p-6">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+        <article className="print:space-y-5">
+          {/* Executive Cover Header (Liquid Glass Stage) */}
+          <header className="liquid-glass print-surface mb-4 rounded-[6px] p-6 sm:p-8 print:rounded-[4px] print:border print:border-slate-200 print:p-6">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/35 bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-indigo-200 print:border-slate-300 print:bg-slate-100 print:text-slate-700">
+                  <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-white/25 bg-white/[0.10] px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-white print:border-slate-300 print:bg-slate-100 print:text-slate-700">
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     <span>Design Bible</span>
                   </span>
-                  <span className="inline-flex items-center rounded-full border border-[#232a3a] bg-[#0b0d12] px-2.5 py-0.5 text-[11px] font-medium text-slate-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                  <span className="inline-flex items-center rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 text-[11px] font-medium text-zinc-300 print:border-slate-300 print:bg-white print:text-slate-700">
                     Plantilla: {templateMeta?.title ?? project.templateId}
                   </span>
                   {project.scopes.map((scope) => (
@@ -801,24 +804,24 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                 </div>
 
                 <div>
-                  <h1 className="text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl print:text-slate-950">
+                  <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl print:text-slate-950">
                     {project.name}
                   </h1>
-                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-300 print:text-slate-700">
+                  <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-300 print:text-slate-700">
                     {project.tagline || "Especificación viva del sistema de diseño."}
                   </p>
                 </div>
               </div>
 
-              <div className="w-full shrink-0 rounded-xl border border-[#232a3a] bg-[#0b0d12]/80 p-4 sm:w-56 print:w-52 print:border-slate-200 print:bg-slate-50">
-                <div className="flex items-center justify-between text-xs text-slate-400 print:text-slate-600">
+              <div className="w-full shrink-0 border-t border-white/[0.10] pt-4 sm:w-56 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0 print:w-52 print:border-slate-200">
+                <div className="flex items-center justify-between text-xs text-zinc-400 print:text-slate-600">
                   <span>Completitud global</span>
-                  <span className="font-mono font-semibold tabular-nums text-slate-100 print:text-slate-900">
+                  <span className="font-mono font-semibold tabular-nums text-zinc-100 print:text-slate-900">
                     {overallCompletion}%
                   </span>
                 </div>
                 <ProgressBar value={overallCompletion} size="sm" className="mt-2" />
-                <div className="mt-3 border-t border-[#232a3a] pt-2.5 text-[11px] text-slate-400 print:border-slate-200 print:text-slate-600">
+                <div className="mt-3 border-t border-white/[0.08] pt-2.5 text-[11px] text-zinc-400 print:border-slate-200 print:text-slate-600">
                   Actualizado: {formatUpdatedDate(project.updatedAt)}
                 </div>
               </div>
@@ -826,7 +829,7 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
           </header>
 
           {/* 1. Brief y Estrategia */}
-          <section className="print-surface rounded-2xl border border-[#232a3a] bg-[#131720] p-6 shadow-lg shadow-black/20 print:rounded-xl">
+          <section className="print-surface border-b border-white/[0.08] py-8 print:border-b print:border-slate-200 print:py-6">
             <BibleSectionHeader
               number="01"
               title="Brief y Estrategia"
@@ -836,60 +839,60 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               onNavigate={onNavigate}
             />
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 print:text-slate-600">
+            <div className="grid gap-x-8 gap-y-5 md:grid-cols-2">
+              <div className="border-t border-white/[0.06] pt-3 print:border-slate-200">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-600">
                   Visión del producto
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-200 print:text-slate-800">
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-200 print:text-slate-800">
                   {project.brief.vision || "Por definir."}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 print:text-slate-600">
+              <div className="border-t border-white/[0.06] pt-3 print:border-slate-200">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-600">
                   Propuesta de valor
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-200 print:text-slate-800">
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-200 print:text-slate-800">
                   {project.brief.valueProposition || "Por definir."}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 print:text-slate-600">
+              <div className="border-t border-white/[0.06] pt-3 print:border-slate-200">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-600">
                   Público objetivo
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-200 print:text-slate-800">
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-200 print:text-slate-800">
                   {project.brief.targetAudience || "Por definir."}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 print:text-slate-600">
+              <div className="border-t border-white/[0.06] pt-3 print:border-slate-200">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-600">
                   Diferenciadores clave
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-200 print:text-slate-800">
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-200 print:text-slate-800">
                   {project.brief.differentiators || "Por definir."}
                 </p>
               </div>
             </div>
 
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
-              <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 md:col-span-2 print:border-slate-200 print:bg-slate-50/60">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 print:text-slate-600">
+            <div className="mt-5 grid gap-x-8 gap-y-5 md:grid-cols-3">
+              <div className="border-t border-white/[0.06] pt-3 md:col-span-2 print:border-slate-200">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-600">
                   Restricciones técnicas y operativas
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-200 print:text-slate-800">
+                <p className="mt-1.5 text-sm leading-relaxed text-zinc-200 print:text-slate-800">
                   {project.brief.constraints || "Sin restricciones documentadas."}
                 </p>
               </div>
 
-              <div className="flex flex-col justify-between rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400 print:text-slate-600">
+              <div className="border-t border-white/[0.06] pt-3 print:border-slate-200">
+                <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-600">
                   Objetivo de accesibilidad
                 </h3>
                 <div className="mt-2 flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-1 font-mono text-xs font-semibold text-emerald-300 print:border-emerald-700/40 print:bg-emerald-50 print:text-emerald-800">
+                  <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-emerald-400/35 bg-emerald-400/[0.10] px-2.5 py-1 font-mono text-xs font-semibold text-emerald-200 print:border-emerald-700/40 print:bg-emerald-50 print:text-emerald-800">
                     <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>WCAG {project.brief.accessibilityTarget}</span>
                   </span>
@@ -897,13 +900,13 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               </div>
             </div>
 
-            <div className="mt-5">
-              <div className="mb-2.5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 print:text-slate-600">
+            <div className="mt-6 border-t border-white/[0.06] pt-4 print:border-slate-200">
+              <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-600">
                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Roles de usuario ({project.brief.roles.length})</span>
               </div>
               {project.brief.roles.length === 0 ? (
-                <p className="text-sm text-slate-400 print:text-slate-600">
+                <p className="text-sm text-zinc-400 print:text-slate-600">
                   No hay roles definidos todavía.
                 </p>
               ) : (
@@ -911,13 +914,13 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                   {project.brief.roles.map((role) => (
                     <div
                       key={role.id}
-                      className="rounded-xl border border-[#232a3a] bg-[#0b0d12] px-3.5 py-2 print:border-slate-200 print:bg-white"
+                      className="rounded-[4px] border border-white/[0.08] bg-white/[0.02] px-3 py-2 print:border-slate-200 print:bg-white"
                     >
-                      <div className="text-xs font-semibold text-slate-100 print:text-slate-900">
+                      <div className="text-xs font-semibold text-zinc-100 print:text-slate-900">
                         {role.name}
                       </div>
                       {role.description ? (
-                        <div className="mt-0.5 text-[11px] text-slate-400 print:text-slate-600">
+                        <div className="mt-0.5 text-[11px] text-zinc-400 print:text-slate-600">
                           {role.description}
                         </div>
                       ) : null}
@@ -929,7 +932,7 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
           </section>
 
           {/* 2. Identidad y Dirección de Arte */}
-          <section className="print-surface rounded-2xl border border-[#232a3a] bg-[#131720] p-6 shadow-lg shadow-black/20 print:rounded-xl">
+          <section className="print-surface border-b border-white/[0.08] py-8 print:border-b print:border-slate-200 print:py-6">
             <BibleSectionHeader
               number="02"
               title="Identidad y Dirección de Arte"
@@ -939,37 +942,37 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               onNavigate={onNavigate}
             />
 
-            <div className="space-y-6">
+            <div className="space-y-8">
               {/* Personality, Voice & Microcopy */}
-              <div className="print-avoid-break grid gap-4 lg:grid-cols-2">
-                <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
+              <div className="print-avoid-break grid gap-8 lg:grid-cols-2">
+                <div>
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-slate-100 print:text-slate-900">
+                    <h3 className="text-sm font-semibold text-zinc-100 print:text-slate-900">
                       Personalidad y Voz
                     </h3>
                     {project.brand.personality.archetype ? (
-                      <span className="rounded-full border border-indigo-500/35 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-200 print:border-slate-300 print:bg-white print:text-slate-700">
+                      <span className="rounded-[3px] border border-white/[0.16] bg-white/[0.06] px-2 py-0.5 text-[11px] font-medium text-zinc-200 print:border-slate-300 print:bg-white print:text-slate-700">
                         {project.brand.personality.archetype}
                       </span>
                     ) : null}
                   </div>
-                  <p className="text-xs leading-relaxed text-slate-300 print:text-slate-700">
+                  <p className="text-xs leading-relaxed text-zinc-300 print:text-slate-700">
                     {project.brand.personality.voiceTone || "Tono de voz por definir."}
                   </p>
 
-                  <div className="mt-4 space-y-2.5">
+                  <div className="mt-4 space-y-3">
                     {personalityAxes.map((axis) => (
                       <div key={axis.left}>
-                        <div className="mb-1 flex items-center justify-between text-[11px] text-slate-400 print:text-slate-600">
+                        <div className="mb-1 flex items-center justify-between text-[11px] text-zinc-400 print:text-slate-600">
                           <span>{axis.left}</span>
-                          <span className="font-mono tabular-nums text-slate-300 print:text-slate-700">
+                          <span className="font-mono tabular-nums text-zinc-300 print:text-slate-700">
                             {axis.value}/100
                           </span>
                           <span>{axis.right}</span>
                         </div>
-                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1c2230] print:bg-slate-200">
+                        <div className="h-[3px] w-full overflow-hidden rounded-[1px] bg-white/[0.08] print:bg-slate-200">
                           <div
-                            className="h-full rounded-full bg-indigo-500 print:bg-slate-700"
+                            className="h-full rounded-[1px] bg-white/80 print:bg-slate-700"
                             style={{ width: `${Math.max(0, Math.min(100, axis.value))}%` }}
                           />
                         </div>
@@ -978,20 +981,20 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
-                  <h3 className="mb-3 text-sm font-semibold text-slate-100 print:text-slate-900">
+                <div>
+                  <h3 className="mb-3 text-sm font-semibold text-zinc-100 print:text-slate-900">
                     Banco de Microcopy Clave
                   </h3>
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid gap-x-6 sm:grid-cols-2">
                     {microcopyEntries.map((entry) => (
                       <div
                         key={entry.label}
-                        className="rounded-lg border border-[#232a3a] bg-[#131720] px-3 py-2 print:border-slate-200 print:bg-white"
+                        className="border-b border-white/[0.06] py-2 print:border-slate-200"
                       >
-                        <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 print:text-slate-500">
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-500">
                           {entry.label}
                         </div>
-                        <div className="mt-0.5 text-xs text-slate-200 print:text-slate-800">
+                        <div className="mt-0.5 text-xs text-zinc-200 print:text-slate-800">
                           {entry.value || "—"}
                         </div>
                       </div>
@@ -1001,12 +1004,12 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               </div>
 
               {/* Logo & Isotype */}
-              <div className="print-avoid-break rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
-                <h3 className="mb-3 text-sm font-semibold text-slate-100 print:text-slate-900">
+              <div className="print-avoid-break border-t border-white/[0.08] pt-6 print:border-slate-200">
+                <h3 className="mb-4 text-sm font-semibold text-zinc-100 print:text-slate-900">
                   Logotipo, Isotipo y Reglas de Uso
                 </h3>
-                <div className="grid gap-4 md:grid-cols-3">
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-[#232a3a] bg-[#131720] p-4 text-center print:border-slate-200 print:bg-white">
+                <div className="grid gap-5 md:grid-cols-3">
+                  <div className="liquid-glass-subtle flex flex-col items-center justify-center rounded-[6px] p-5 text-center print:border print:border-slate-200 print:bg-white">
                     {project.brand.logo.primaryDataUrl ? (
                       <img
                         src={project.brand.logo.primaryDataUrl}
@@ -1014,16 +1017,16 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                         className="max-h-16 max-w-full object-contain"
                       />
                     ) : (
-                      <span className="text-base font-bold tracking-tight text-slate-200 print:text-slate-900">
+                      <span className="text-base font-bold tracking-tight text-zinc-100 print:text-slate-900">
                         {project.brand.logo.primaryLabel || project.name}
                       </span>
                     )}
-                    <span className="mt-2 text-[11px] text-slate-400 print:text-slate-500">
+                    <span className="mt-2 text-[11px] text-zinc-400 print:text-slate-500">
                       Logotipo principal
                     </span>
                   </div>
 
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-[#232a3a] bg-[#131720] p-4 text-center print:border-slate-200 print:bg-white">
+                  <div className="liquid-glass-subtle flex flex-col items-center justify-center rounded-[6px] p-5 text-center print:border print:border-slate-200 print:bg-white">
                     {project.brand.logo.isotypeDataUrl ? (
                       <img
                         src={project.brand.logo.isotypeDataUrl}
@@ -1031,26 +1034,26 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                         className="max-h-14 max-w-full object-contain"
                       />
                     ) : (
-                      <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-indigo-500/35 bg-indigo-500/15 font-mono text-sm font-bold text-indigo-200 print:border-slate-300 print:bg-slate-100 print:text-slate-800">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/[0.16] bg-white/[0.06] font-mono text-sm font-bold text-zinc-100 print:border-slate-300 print:bg-slate-100 print:text-slate-800">
                         {(project.brand.logo.isotypeLabel || project.name)
                           .slice(0, 2)
                           .toUpperCase()}
                       </span>
                     )}
-                    <span className="mt-2 text-[11px] text-slate-400 print:text-slate-500">
+                    <span className="mt-2 text-[11px] text-zinc-400 print:text-slate-500">
                       Isotipo / Símbolo
                     </span>
                   </div>
 
-                  <div className="space-y-1.5 text-xs text-slate-300 print:text-slate-700">
+                  <div className="space-y-2 text-xs text-zinc-300 print:text-slate-700">
                     <div>
-                      <span className="font-semibold text-slate-200 print:text-slate-900">
+                      <span className="font-semibold text-zinc-100 print:text-slate-900">
                         Área de respeto:{" "}
                       </span>
                       {project.brand.logo.clearSpaceRule || "Por definir"}
                     </div>
                     <div>
-                      <span className="font-semibold text-slate-200 print:text-slate-900">
+                      <span className="font-semibold text-zinc-100 print:text-slate-900">
                         Tamaño mínimo:{" "}
                       </span>
                       <span className="font-mono tabular-nums">
@@ -1058,13 +1061,13 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                       </span>
                     </div>
                     <div>
-                      <span className="font-semibold text-slate-200 print:text-slate-900">
+                      <span className="font-semibold text-zinc-100 print:text-slate-900">
                         Monocromático:{" "}
                       </span>
                       {project.brand.logo.monochromeRule || "Por definir"}
                     </div>
                     <div>
-                      <span className="font-semibold text-slate-200 print:text-slate-900">
+                      <span className="font-semibold text-zinc-100 print:text-slate-900">
                         Evitar:{" "}
                       </span>
                       {project.brand.logo.avoidRules || "Por definir"}
@@ -1074,12 +1077,12 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               </div>
 
               {/* Color Swatches & WCAG */}
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-slate-100 print:text-slate-900">
+                  <h3 className="text-sm font-semibold text-zinc-100 print:text-slate-900">
                     Sistema Cromático (Claro y Oscuro)
                   </h3>
-                  <span className="rounded-full border border-[#232a3a] bg-[#0b0d12] px-2.5 py-0.5 text-[11px] text-slate-300 print:border-slate-300 print:bg-white print:text-slate-700">
+                  <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 text-[11px] text-zinc-300 print:border-slate-300 print:bg-white print:text-slate-700">
                     Tema predeterminado:{" "}
                     {THEME_MODE_LABELS[project.brand.colors.defaultTheme]}
                   </span>
@@ -1095,70 +1098,73 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               </div>
 
               {/* Typography Specimen */}
-              <div className="print-avoid-break rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
-                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="print-avoid-break border-t border-white/[0.08] pt-6 print:border-slate-200">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Type className="h-4 w-4 text-indigo-400 print:text-slate-600" aria-hidden="true" />
-                    <h3 className="text-sm font-semibold text-slate-100 print:text-slate-900">
+                    <Type
+                      className="h-4 w-4 text-zinc-300 print:text-slate-600"
+                      aria-hidden="true"
+                    />
+                    <h3 className="text-sm font-semibold text-zinc-100 print:text-slate-900">
                       Espécimen Tipográfico
                     </h3>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-300 print:text-slate-700">
-                    <span className="rounded-md border border-[#232a3a] bg-[#131720] px-2 py-0.5 font-mono print:border-slate-200 print:bg-white">
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-zinc-300 print:text-slate-700">
+                    <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 font-mono print:border-slate-200 print:bg-white">
                       Base {project.brand.typography.baseSizePx}px
                     </span>
-                    <span className="rounded-md border border-[#232a3a] bg-[#131720] px-2 py-0.5 font-mono print:border-slate-200 print:bg-white">
+                    <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 font-mono print:border-slate-200 print:bg-white">
                       Ratio {project.brand.typography.scaleRatio}
                     </span>
-                    <span className="rounded-md border border-[#232a3a] bg-[#131720] px-2 py-0.5 font-mono print:border-slate-200 print:bg-white">
+                    <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 font-mono print:border-slate-200 print:bg-white">
                       tabular-nums:{" "}
                       {project.brand.typography.useTabularNums ? "Activo" : "Inactivo"}
                     </span>
                   </div>
                 </div>
 
-                <div className="mb-4 grid gap-3 sm:grid-cols-3">
-                  <div className="rounded-lg border border-[#232a3a] bg-[#131720] p-3 print:border-slate-200 print:bg-white">
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 print:text-slate-500">
+                <div className="mb-5 grid gap-4 sm:grid-cols-3">
+                  <div className="border-t border-white/[0.06] pt-2.5 print:border-slate-200">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-500">
                       Titulares (peso {project.brand.typography.headingWeight})
                     </div>
-                    <div className="mt-1 text-base font-semibold text-slate-100 print:text-slate-900">
+                    <div className="mt-1 text-base font-semibold text-zinc-100 print:text-slate-900">
                       {project.brand.typography.headingFont}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#232a3a] bg-[#131720] p-3 print:border-slate-200 print:bg-white">
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 print:text-slate-500">
+                  <div className="border-t border-white/[0.06] pt-2.5 print:border-slate-200">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-500">
                       Cuerpo (interlineado {project.brand.typography.bodyLineHeight})
                     </div>
-                    <div className="mt-1 text-base font-medium text-slate-100 print:text-slate-900">
+                    <div className="mt-1 text-base font-medium text-zinc-100 print:text-slate-900">
                       {project.brand.typography.bodyFont}
                     </div>
                   </div>
-                  <div className="rounded-lg border border-[#232a3a] bg-[#131720] p-3 print:border-slate-200 print:bg-white">
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 print:text-slate-500">
+                  <div className="border-t border-white/[0.06] pt-2.5 print:border-slate-200">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-400 print:text-slate-500">
                       Monoespaciada / Datos
                     </div>
-                    <div className="mt-1 font-mono text-sm text-slate-100 print:text-slate-900">
+                    <div className="mt-1 font-mono text-sm text-zinc-100 print:text-slate-900">
                       {project.brand.typography.monoFont}
                     </div>
                   </div>
                 </div>
 
-                <div className="divide-y divide-[#232a3a]/70 rounded-lg border border-[#232a3a] bg-[#131720] px-3.5 print:divide-slate-200 print:border-slate-200 print:bg-white">
+                <div className="divide-y divide-white/[0.06] border-t border-white/[0.08] print:divide-slate-200 print:border-slate-200">
                   {typeScaleSteps.map((item) => {
                     const roundedPx = Math.round(item.px * 10) / 10;
                     const displayPx = Math.min(34, Math.max(12, roundedPx));
                     return (
                       <div
                         key={item.step}
-                        className="flex items-baseline justify-between gap-4 py-2"
+                        className="flex items-baseline justify-between gap-4 py-2.5"
                       >
                         <div className="flex min-w-0 items-baseline gap-3">
-                          <span className="w-8 shrink-0 font-mono text-[11px] text-indigo-400 print:text-slate-500">
+                          <span className="w-8 shrink-0 font-mono text-[11px] text-zinc-400 print:text-slate-500">
                             {item.step}
                           </span>
                           <span
-                            className="truncate text-slate-100 print:text-slate-900"
+                            className="truncate text-zinc-100 print:text-slate-900"
                             style={{
                               fontSize: `${displayPx}px`,
                               fontWeight:
@@ -1171,7 +1177,7 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                             {item.sample}
                           </span>
                         </div>
-                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-slate-400 print:text-slate-500">
+                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-zinc-400 print:text-slate-500">
                           {roundedPx}px
                         </span>
                       </div>
@@ -1181,12 +1187,12 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               </div>
 
               {/* Surfaces, Geometry & Iconography */}
-              <div className="print-avoid-break grid gap-4 md:grid-cols-2">
-                <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
-                  <h3 className="mb-3 text-sm font-semibold text-slate-100 print:text-slate-900">
+              <div className="print-avoid-break grid gap-8 border-t border-white/[0.08] pt-6 md:grid-cols-2 print:border-slate-200">
+                <div>
+                  <h3 className="mb-3 text-sm font-semibold text-zinc-100 print:text-slate-900">
                     Superficies y Geometría
                   </h3>
-                  <div className="grid grid-cols-4 gap-2">
+                  <div className="grid grid-cols-4 gap-2.5">
                     {[
                       { label: "SM", value: project.brand.surfaces.borderRadiusSm },
                       { label: "MD", value: project.brand.surfaces.borderRadiusMd },
@@ -1195,30 +1201,30 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                     ].map((radius) => (
                       <div
                         key={radius.label}
-                        className="flex flex-col items-center rounded-lg border border-[#232a3a] bg-[#131720] p-2.5 text-center print:border-slate-200 print:bg-white"
+                        className="flex flex-col items-center rounded-[4px] border border-white/[0.08] bg-white/[0.02] p-2.5 text-center print:border-slate-200 print:bg-white"
                       >
                         <div
-                          className="mb-1.5 h-7 w-7 border-2 border-indigo-400/70 bg-indigo-500/15 print:border-slate-700 print:bg-slate-100"
+                          className="mb-1.5 h-7 w-7 border border-white/40 bg-white/[0.08] print:border-slate-700 print:bg-slate-100"
                           style={{ borderRadius: `${Math.min(radius.value, 14)}px` }}
                         />
-                        <span className="text-[10px] font-semibold text-slate-300 print:text-slate-700">
+                        <span className="text-[10px] font-semibold text-zinc-300 print:text-slate-700">
                           {radius.label}
                         </span>
-                        <span className="font-mono text-[10px] tabular-nums text-slate-400 print:text-slate-500">
+                        <span className="font-mono text-[10px] tabular-nums text-zinc-400 print:text-slate-500">
                           {radius.value}px
                         </span>
                       </div>
                     ))}
                   </div>
-                  <div className="mt-3 space-y-1 text-xs text-slate-300 print:text-slate-700">
+                  <div className="mt-3.5 space-y-1.5 text-xs text-zinc-300 print:text-slate-700">
                     <div>
-                      <span className="font-semibold text-slate-200 print:text-slate-900">
+                      <span className="font-semibold text-zinc-100 print:text-slate-900">
                         Elevación:{" "}
                       </span>
                       {ELEVATION_LABELS[project.brand.surfaces.elevationStyle]}
                     </div>
                     <div>
-                      <span className="font-semibold text-slate-200 print:text-slate-900">
+                      <span className="font-semibold text-zinc-100 print:text-slate-900">
                         Desenfoque de vidrio:{" "}
                       </span>
                       {project.brand.surfaces.useGlassBlur
@@ -1226,36 +1232,36 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                         : "Desactivado"}
                     </div>
                     {project.brand.surfaces.notes ? (
-                      <p className="pt-1 text-slate-400 print:text-slate-600">
+                      <p className="pt-1 text-zinc-400 print:text-slate-600">
                         {project.brand.surfaces.notes}
                       </p>
                     ) : null}
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
-                  <h3 className="mb-3 text-sm font-semibold text-slate-100 print:text-slate-900">
+                <div>
+                  <h3 className="mb-3 text-sm font-semibold text-zinc-100 print:text-slate-900">
                     Iconografía y Estilo Visual
                   </h3>
-                  <div className="space-y-2 text-xs text-slate-300 print:text-slate-700">
-                    <div className="flex flex-wrap gap-2">
-                      <span className="rounded-full border border-[#232a3a] bg-[#131720] px-2.5 py-0.5 print:border-slate-200 print:bg-white">
+                  <div className="space-y-2.5 text-xs text-zinc-300 print:text-slate-700">
+                    <div className="flex flex-wrap gap-1.5">
+                      <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 print:border-slate-200 print:bg-white">
                         {ICON_STYLE_LABELS[project.brand.iconography.style]} ·{" "}
                         {project.brand.iconography.strokeWidthPx}px
                       </span>
-                      <span className="rounded-full border border-[#232a3a] bg-[#131720] px-2.5 py-0.5 print:border-slate-200 print:bg-white">
+                      <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 print:border-slate-200 print:bg-white">
                         {VISUAL_MEDIUM_LABELS[project.brand.iconography.visualMedium]}
                       </span>
                     </div>
                     <div>
-                      <span className="font-semibold text-slate-200 print:text-slate-900">
+                      <span className="font-semibold text-zinc-100 print:text-slate-900">
                         Directrices de imagen:{" "}
                       </span>
                       {project.brand.iconography.imageryGuidelines || "Por definir."}
                     </div>
                     {project.brand.iconography.mapStyleNotes ? (
                       <div>
-                        <span className="font-semibold text-slate-200 print:text-slate-900">
+                        <span className="font-semibold text-zinc-100 print:text-slate-900">
                           Estilo de mapas:{" "}
                         </span>
                         {project.brand.iconography.mapStyleNotes}
@@ -1268,7 +1274,7 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
           </section>
 
           {/* 3. Patrones UX y Plataforma */}
-          <section className="print-surface rounded-2xl border border-[#232a3a] bg-[#131720] p-6 shadow-lg shadow-black/20 print:rounded-xl">
+          <section className="print-surface border-b border-white/[0.08] py-8 print:border-b print:border-slate-200 print:py-6">
             <BibleSectionHeader
               number="03"
               title="Patrones UX y Plataforma"
@@ -1279,20 +1285,20 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
             />
 
             {nonEmptyUxPatterns.length === 0 ? (
-              <p className="text-sm text-slate-400 print:text-slate-600">
+              <p className="text-sm text-zinc-400 print:text-slate-600">
                 Todavía no se han documentado patrones UX compartidos.
               </p>
             ) : (
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-x-8 gap-y-5 md:grid-cols-2">
                 {nonEmptyUxPatterns.map((pattern) => (
                   <div
                     key={pattern.label}
-                    className="print-avoid-break rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60"
+                    className="print-avoid-break border-t border-white/[0.06] pt-3 print:border-slate-200"
                   >
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-indigo-300 print:text-slate-700">
+                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 print:text-slate-700">
                       {pattern.label}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-200 print:text-slate-800">
+                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-300 print:text-slate-800">
                       {pattern.value}
                     </p>
                   </div>
@@ -1300,45 +1306,48 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               </div>
             )}
 
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
+            <div className="mt-6 grid gap-8 border-t border-white/[0.08] pt-6 md:grid-cols-2 print:border-slate-200">
               {hasWebScope ? (
-                <div className="print-avoid-break rounded-xl border border-sky-500/25 bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
+                <div className="print-avoid-break">
                   <div className="mb-3 flex items-center gap-2">
-                    <Globe className="h-4 w-4 text-sky-400 print:text-slate-700" aria-hidden="true" />
-                    <h3 className="text-sm font-semibold text-slate-100 print:text-slate-900">
+                    <Globe
+                      className="h-4 w-4 text-sky-300/85 print:text-slate-700"
+                      aria-hidden="true"
+                    />
+                    <h3 className="text-sm font-semibold text-zinc-100 print:text-slate-900">
                       Especificación Web
                     </h3>
                   </div>
-                  <dl className="space-y-2 text-xs">
+                  <dl className="space-y-2.5 text-xs">
                     <div>
-                      <dt className="font-semibold text-slate-300 print:text-slate-800">
+                      <dt className="font-semibold text-zinc-200 print:text-slate-800">
                         Breakpoints
                       </dt>
-                      <dd className="text-slate-400 print:text-slate-600">
+                      <dd className="text-zinc-400 print:text-slate-600">
                         {project.platformSpecs.web.breakpoints || "Por definir"}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-slate-300 print:text-slate-800">
+                      <dt className="font-semibold text-zinc-200 print:text-slate-800">
                         Sistema de retícula
                       </dt>
-                      <dd className="text-slate-400 print:text-slate-600">
+                      <dd className="text-zinc-400 print:text-slate-600">
                         {project.platformSpecs.web.gridSystem || "Por definir"}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-slate-300 print:text-slate-800">
+                      <dt className="font-semibold text-zinc-200 print:text-slate-800">
                         Hover, cursor y foco
                       </dt>
-                      <dd className="text-slate-400 print:text-slate-600">
+                      <dd className="text-zinc-400 print:text-slate-600">
                         {project.platformSpecs.web.hoverCursorRules || "Por definir"}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-slate-300 print:text-slate-800">
+                      <dt className="font-semibold text-zinc-200 print:text-slate-800">
                         Compatibilidad de navegadores
                       </dt>
-                      <dd className="text-slate-400 print:text-slate-600">
+                      <dd className="text-zinc-400 print:text-slate-600">
                         {project.platformSpecs.web.browserSupport || "Por definir"}
                       </dd>
                     </div>
@@ -1347,43 +1356,46 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               ) : null}
 
               {hasAppScope ? (
-                <div className="print-avoid-break rounded-xl border border-emerald-500/25 bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/60">
+                <div className="print-avoid-break">
                   <div className="mb-3 flex items-center gap-2">
-                    <Smartphone className="h-4 w-4 text-emerald-400 print:text-slate-700" aria-hidden="true" />
-                    <h3 className="text-sm font-semibold text-slate-100 print:text-slate-900">
+                    <Smartphone
+                      className="h-4 w-4 text-emerald-300/85 print:text-slate-700"
+                      aria-hidden="true"
+                    />
+                    <h3 className="text-sm font-semibold text-zinc-100 print:text-slate-900">
                       Especificación Aplicación Móvil
                     </h3>
                   </div>
-                  <dl className="space-y-2 text-xs">
+                  <dl className="space-y-2.5 text-xs">
                     <div>
-                      <dt className="font-semibold text-slate-300 print:text-slate-800">
+                      <dt className="font-semibold text-zinc-200 print:text-slate-800">
                         Guías de sistema operativo
                       </dt>
-                      <dd className="text-slate-400 print:text-slate-600">
+                      <dd className="text-zinc-400 print:text-slate-600">
                         {project.platformSpecs.mobile.osGuidelines || "Por definir"}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-slate-300 print:text-slate-800">
+                      <dt className="font-semibold text-zinc-200 print:text-slate-800">
                         Área táctil mínima
                       </dt>
-                      <dd className="font-mono text-slate-400 print:text-slate-600">
+                      <dd className="font-mono text-zinc-400 print:text-slate-600">
                         {project.platformSpecs.mobile.minTouchTargetPx}px
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-slate-300 print:text-slate-800">
+                      <dt className="font-semibold text-zinc-200 print:text-slate-800">
                         Áreas seguras (Safe Areas)
                       </dt>
-                      <dd className="text-slate-400 print:text-slate-600">
+                      <dd className="text-zinc-400 print:text-slate-600">
                         {project.platformSpecs.mobile.safeAreaRules || "Por definir"}
                       </dd>
                     </div>
                     <div>
-                      <dt className="font-semibold text-slate-300 print:text-slate-800">
+                      <dt className="font-semibold text-zinc-200 print:text-slate-800">
                         Zona del pulgar y gestos
                       </dt>
-                      <dd className="text-slate-400 print:text-slate-600">
+                      <dd className="text-zinc-400 print:text-slate-600">
                         {[
                           project.platformSpecs.mobile.thumbZoneNotes,
                           project.platformSpecs.mobile.nativeGestures,
@@ -1397,7 +1409,7 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               ) : null}
 
               {!hasWebScope && !hasAppScope ? (
-                <div className="rounded-xl border border-dashed border-[#232a3a] bg-[#0b0d12]/50 p-4 text-xs text-slate-400 md:col-span-2 print:border-slate-300 print:text-slate-600">
+                <div className="rounded-[4px] border border-dashed border-white/[0.12] bg-white/[0.02] p-4 text-xs text-zinc-400 md:col-span-2 print:border-slate-300 print:text-slate-600">
                   Alcance configurado solo para Marca. Activa Web o App en Brief y Alcance para incluir especificaciones de plataforma.
                 </div>
               ) : null}
@@ -1405,7 +1417,7 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
           </section>
 
           {/* 4. Flujos y Pantallas por Rol */}
-          <section className="print-surface rounded-2xl border border-[#232a3a] bg-[#131720] p-6 shadow-lg shadow-black/20 print:rounded-xl">
+          <section className="print-surface border-b border-white/[0.08] py-8 print:border-b print:border-slate-200 print:py-6">
             <BibleSectionHeader
               number="04"
               title="Flujos y Pantallas por Rol"
@@ -1416,78 +1428,78 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
             />
 
             {flowsByRole.length === 0 ? (
-              <p className="text-sm text-slate-400 print:text-slate-600">
+              <p className="text-sm text-zinc-400 print:text-slate-600">
                 No hay flujos ni pantallas definidas todavía.
               </p>
             ) : (
-              <div className="space-y-5">
+              <div className="space-y-8">
                 {flowsByRole.map((group) => (
-                  <div key={group.roleName} className="space-y-3">
+                  <div key={group.roleName} className="space-y-4">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center rounded-full border border-indigo-500/35 bg-indigo-500/15 px-3 py-0.5 text-xs font-semibold text-indigo-200 print:border-slate-300 print:bg-slate-100 print:text-slate-800">
+                      <span className="inline-flex items-center rounded-[3px] border border-white/[0.18] bg-white/[0.07] px-2.5 py-0.5 text-xs font-semibold text-zinc-100 print:border-slate-300 print:bg-slate-100 print:text-slate-800">
                         Rol: {group.roleName}
                       </span>
-                      <span className="text-xs text-slate-400 print:text-slate-500">
+                      <span className="text-xs text-zinc-400 print:text-slate-500">
                         {group.flows.length}{" "}
                         {group.flows.length === 1 ? "flujo" : "flujos"}
                       </span>
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="space-y-6">
                       {group.flows.map((flow) => (
                         <div
                           key={flow.id}
-                          className="rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 p-4 print:border-slate-200 print:bg-slate-50/50"
+                          className="border-t border-white/[0.08] pt-4 print:border-slate-200"
                         >
                           <div className="mb-3 flex items-center justify-between gap-2">
-                            <h3 className="text-sm font-semibold text-slate-100 print:text-slate-900">
+                            <h3 className="text-sm font-semibold text-zinc-100 print:text-slate-900">
                               {flow.category}
                             </h3>
-                            <span className="font-mono text-[11px] text-slate-400 print:text-slate-500">
+                            <span className="font-mono text-[11px] text-zinc-400 print:text-slate-500">
                               {flow.screens.length}{" "}
                               {flow.screens.length === 1 ? "pantalla" : "pantallas"}
                             </span>
                           </div>
 
                           {flow.screens.length === 0 ? (
-                            <p className="text-xs text-slate-400 print:text-slate-600">
+                            <p className="text-xs text-zinc-400 print:text-slate-600">
                               Sin pantallas definidas en este flujo.
                             </p>
                           ) : (
-                            <div className="grid gap-3 md:grid-cols-2">
+                            <div className="grid gap-x-8 gap-y-5 md:grid-cols-2">
                               {flow.screens.map((screen) => {
                                 const statusMeta = SCREEN_STATUS_META[screen.status];
                                 return (
                                   <div
                                     key={screen.id}
-                                    className="print-avoid-break rounded-lg border border-[#232a3a] bg-[#131720] p-3.5 print:border-slate-200 print:bg-white"
+                                    className="print-avoid-break border-t border-white/[0.06] pt-3 print:border-slate-200"
                                   >
                                     <div className="flex items-start justify-between gap-2">
-                                      <h4 className="text-xs font-semibold text-slate-100 print:text-slate-900">
+                                      <h4 className="text-xs font-semibold text-zinc-100 print:text-slate-900">
                                         {screen.name}
                                       </h4>
                                       <span
-                                        className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${statusMeta.badgeClasses}`}
+                                        className={`shrink-0 rounded-[3px] border px-2 py-0.5 text-[10px] font-medium ${statusMeta.badgeClasses}`}
                                       >
                                         {statusMeta.label}
                                       </span>
                                     </div>
                                     {screen.purpose ? (
-                                      <p className="mt-1 text-xs leading-relaxed text-slate-400 print:text-slate-600">
+                                      <p className="mt-1 text-xs leading-relaxed text-zinc-400 print:text-slate-600">
                                         {screen.purpose}
                                       </p>
                                     ) : null}
 
                                     {screen.keyElements.length > 0 ? (
                                       <div className="mt-2.5">
-                                        <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                                        <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
                                           Elementos clave
                                         </div>
                                         <div className="flex flex-wrap gap-1">
                                           {screen.keyElements.map((el, idx) => (
                                             <span
                                               key={`${screen.id}-el-${idx}`}
-                                              className="rounded-md border border-[#232a3a] bg-[#0b0d12] px-2 py-0.5 text-[11px] text-slate-300 print:border-slate-200 print:bg-slate-50 print:text-slate-700"
+                                              className="rounded-[3px] border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[11px] text-zinc-300 print:border-slate-200 print:bg-slate-50 print:text-slate-700"
                                             >
                                               {el}
                                             </span>
@@ -1498,14 +1510,14 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
 
                                     {screen.states.length > 0 ? (
                                       <div className="mt-2">
-                                        <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                                        <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-zinc-500">
                                           Estados
                                         </div>
                                         <div className="flex flex-wrap gap-1">
                                           {screen.states.map((st, idx) => (
                                             <span
                                               key={`${screen.id}-st-${idx}`}
-                                              className="rounded-md border border-indigo-500/25 bg-indigo-500/10 px-2 py-0.5 text-[11px] text-indigo-200 print:border-slate-300 print:bg-slate-100 print:text-slate-700"
+                                              className="rounded-[3px] border border-white/[0.16] bg-white/[0.06] px-2 py-0.5 text-[11px] text-zinc-200 print:border-slate-300 print:bg-slate-100 print:text-slate-700"
                                             >
                                               {st}
                                             </span>
@@ -1528,7 +1540,7 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
           </section>
 
           {/* 5. Referencias Guardadas */}
-          <section className="print-surface rounded-2xl border border-[#232a3a] bg-[#131720] p-6 shadow-lg shadow-black/20 print:rounded-xl">
+          <section className="print-surface py-8 print:py-6">
             <BibleSectionHeader
               number="05"
               title="Referencias Guardadas"
@@ -1539,30 +1551,30 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
             />
 
             {project.references.length === 0 ? (
-              <p className="text-sm text-slate-400 print:text-slate-600">
+              <p className="text-sm text-zinc-400 print:text-slate-600">
                 No hay referencias guardadas todavía.
               </p>
             ) : (
-              <div className="divide-y divide-[#232a3a] rounded-xl border border-[#232a3a] bg-[#0b0d12]/70 print:divide-slate-200 print:border-slate-200 print:bg-white">
+              <div className="divide-y divide-white/[0.08] border-t border-white/[0.08] print:divide-slate-200 print:border-slate-200">
                 {project.references.map((ref) => (
                   <div
                     key={ref.id}
-                    className="print-avoid-break flex flex-col gap-2 p-4 sm:flex-row sm:items-start sm:justify-between"
+                    className="print-avoid-break flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-slate-100 print:text-slate-900">
+                        <h3 className="text-sm font-semibold text-zinc-100 print:text-slate-900">
                           {ref.title}
                         </h3>
-                        <span className="rounded-full border border-[#232a3a] bg-[#131720] px-2 py-0.5 text-[10px] font-medium text-slate-300 print:border-slate-200 print:bg-slate-100 print:text-slate-700">
+                        <span className="rounded-[3px] border border-white/[0.08] bg-white/[0.03] px-2 py-0.5 text-[10px] font-medium text-zinc-400 print:border-slate-200 print:bg-slate-100 print:text-slate-700">
                           {ref.category}
                         </span>
-                        <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 text-[10px] font-medium text-indigo-200 print:border-slate-300 print:bg-slate-50 print:text-slate-700">
+                        <span className="rounded-[3px] border border-white/[0.16] bg-white/[0.06] px-2 py-0.5 text-[10px] font-medium text-zinc-200 print:border-slate-300 print:bg-slate-50 print:text-slate-700">
                           {MODULE_LABELS[ref.sectionTag]}
                         </span>
                       </div>
                       {ref.notes ? (
-                        <p className="mt-1 text-xs leading-relaxed text-slate-400 print:text-slate-600">
+                        <p className="mt-1 text-xs leading-relaxed text-zinc-400 print:text-slate-600">
                           {ref.notes}
                         </p>
                       ) : null}
@@ -1573,10 +1585,13 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
                         href={ref.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-indigo-300 transition-colors hover:text-indigo-200 print:text-slate-700 print:underline"
+                        className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-zinc-300 transition-colors hover:text-white print:text-slate-700 print:underline"
                       >
                         <span className="max-w-[220px] truncate">{ref.url}</span>
-                        <ExternalLink className="no-print print:hidden h-3 w-3 shrink-0" aria-hidden="true" />
+                        <ExternalLink
+                          className="no-print print:hidden h-3 w-3 shrink-0"
+                          aria-hidden="true"
+                        />
                       </a>
                     ) : null}
                   </div>

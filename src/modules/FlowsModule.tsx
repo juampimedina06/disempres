@@ -57,26 +57,26 @@ const STATUS_META: Record<
     label: "Pendiente",
     next: "defined",
     badgeClasses:
-      "border-amber-500/35 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20",
+      "border-amber-400/35 bg-amber-400/10 text-amber-300 hover:bg-amber-400/20",
     icon: CircleDashed,
   },
   defined: {
     label: "Definida",
     next: "validated",
     badgeClasses:
-      "border-sky-500/35 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20",
+      "border-sky-400/35 bg-sky-400/10 text-sky-300 hover:bg-sky-400/20",
     icon: Clock,
   },
   validated: {
     label: "Validada",
     next: "pending",
     badgeClasses:
-      "border-emerald-500/35 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20",
+      "border-emerald-400/35 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20",
     icon: CheckCircle2,
   },
 };
 
-interface ScreenCardProps {
+interface ScreenRowProps {
   screen: ScreenSpec;
   index: number;
   total: number;
@@ -85,14 +85,14 @@ interface ScreenCardProps {
   onDelete: () => void;
 }
 
-function ScreenCard({
+function ScreenRow({
   screen,
   index,
   total,
   onChange,
   onMove,
   onDelete,
-}: ScreenCardProps) {
+}: ScreenRowProps) {
   const [newElement, setNewElement] = useState("");
   const [newCustomState, setNewCustomState] = useState("");
 
@@ -140,11 +140,11 @@ function ScreenCard({
   };
 
   return (
-    <article className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4 transition-colors hover:border-[#2e384d]">
+    <article className="border-b border-white/[0.08] py-5 first:pt-2 last:border-b-0">
       {/* Screen Header */}
-      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#232a3a]/70 pb-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-[#232a3a] bg-[#161b26] px-1.5 font-mono text-[11px] font-semibold tabular-nums text-slate-300">
+          <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-[3px] border border-white/[0.12] bg-white/[0.04] px-1.5 font-mono text-[11px] font-semibold tabular-nums text-zinc-300">
             {String(index + 1).padStart(2, "0")}
           </span>
           <button
@@ -152,7 +152,7 @@ function ScreenCard({
             onClick={() => onChange({ status: statusMeta.next })}
             title="Haz clic para cambiar el estado de definición"
             aria-label={`Estado actual: ${statusMeta.label}. Cambiar a ${STATUS_META[statusMeta.next].label}`}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${statusMeta.badgeClasses}`}
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[3px] border px-2 py-0.5 text-[11px] font-medium transition-colors ${statusMeta.badgeClasses}`}
           >
             <StatusIcon className="h-3 w-3" aria-hidden="true" />
             {statusMeta.label}
@@ -166,7 +166,7 @@ function ScreenCard({
             disabled={index === 0}
             aria-label="Subir pantalla"
             title="Subir pantalla"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#232a3a] bg-[#131720] text-slate-300 transition-colors hover:border-[#334155] hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-35"
+            className="liquid-glass-btn inline-flex h-7 w-7 items-center justify-center"
           >
             <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -176,7 +176,7 @@ function ScreenCard({
             disabled={index === total - 1}
             aria-label="Bajar pantalla"
             title="Bajar pantalla"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#232a3a] bg-[#131720] text-slate-300 transition-colors hover:border-[#334155] hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-35"
+            className="liquid-glass-btn inline-flex h-7 w-7 items-center justify-center"
           >
             <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -185,7 +185,7 @@ function ScreenCard({
             onClick={onDelete}
             aria-label={`Eliminar pantalla ${screen.name || index + 1}`}
             title="Eliminar pantalla"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-transparent text-slate-400 transition-colors hover:border-rose-500/30 hover:bg-rose-500/10 hover:text-rose-300"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-[4px] border border-transparent text-zinc-400 transition-colors hover:border-rose-500/30 hover:bg-rose-500/10 hover:text-rose-300"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -193,7 +193,7 @@ function ScreenCard({
       </div>
 
       {/* Name & Purpose */}
-      <div className="grid grid-cols-1 gap-3.5 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div>
           <FieldLabel
             htmlFor={`screen-name-${screen.id}`}
@@ -229,25 +229,27 @@ function ScreenCard({
           label="Elementos clave de interfaz"
           hint="Componentes, datos o acciones indispensables en esta pantalla."
         />
-        <div className="flex flex-wrap items-center gap-1.5">
-          {screen.keyElements.map((element) => (
-            <span
-              key={element}
-              className="inline-flex items-center gap-1 rounded-lg border border-[#2b3448] bg-[#161b26] px-2.5 py-1 text-xs text-slate-200"
-            >
-              <span>{element}</span>
-              <button
-                type="button"
-                onClick={() => handleRemoveKeyElement(element)}
-                aria-label={`Quitar elemento ${element}`}
-                className="rounded p-0.5 text-slate-400 transition-colors hover:bg-[#232a3a] hover:text-rose-300"
+        {screen.keyElements.length > 0 ? (
+          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+            {screen.keyElements.map((element) => (
+              <span
+                key={element}
+                className="inline-flex items-center gap-1 rounded-[3px] border border-white/[0.12] bg-white/[0.04] px-2 py-0.5 text-xs text-zinc-200"
               >
-                <X className="h-3 w-3" aria-hidden="true" />
-              </button>
-            </span>
-          ))}
-        </div>
-        <div className="mt-2 flex gap-2">
+                <span>{element}</span>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveKeyElement(element)}
+                  aria-label={`Quitar elemento ${element}`}
+                  className="rounded-[2px] p-0.5 text-zinc-400 transition-colors hover:bg-white/[0.08] hover:text-rose-300"
+                >
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              </span>
+            ))}
+          </div>
+        ) : null}
+        <div className="flex gap-2">
           <StudioInput
             id={`screen-el-${screen.id}`}
             type="text"
@@ -265,7 +267,7 @@ function ScreenCard({
           <button
             type="button"
             onClick={handleAddKeyElement}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#232a3a] bg-[#161b26] px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-indigo-500/50 hover:bg-indigo-500/15 hover:text-indigo-200"
+            className="liquid-glass-btn inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Añadir
@@ -274,7 +276,7 @@ function ScreenCard({
       </div>
 
       {/* States Chips */}
-      <div className="mt-4 border-t border-[#232a3a]/60 pt-3.5">
+      <div className="mt-4 pt-2">
         <FieldLabel
           htmlFor={`screen-state-${screen.id}`}
           label="Estados contemplados"
@@ -289,10 +291,10 @@ function ScreenCard({
                 type="button"
                 onClick={() => handleToggleState(stateLabel)}
                 aria-pressed={isActive}
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
+                className={`rounded-[3px] border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap transition-colors ${
                   isActive
-                    ? "border-indigo-500/50 bg-indigo-500/15 text-indigo-200"
-                    : "border-[#232a3a] bg-[#131720] text-slate-400 hover:border-[#334155] hover:text-slate-200"
+                    ? "border-white/35 bg-white/[0.10] text-white"
+                    : "border-white/[0.10] bg-white/[0.03] text-zinc-400 hover:border-white/[0.20] hover:text-zinc-200"
                 }`}
               >
                 {stateLabel}
@@ -303,14 +305,14 @@ function ScreenCard({
           {customStates.map((stateLabel) => (
             <span
               key={stateLabel}
-              className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200"
+              className="inline-flex items-center gap-1 rounded-[3px] border border-emerald-400/35 bg-emerald-400/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-200"
             >
               <span>{stateLabel}</span>
               <button
                 type="button"
                 onClick={() => handleToggleState(stateLabel)}
                 aria-label={`Quitar estado ${stateLabel}`}
-                className="rounded-full text-emerald-300/80 hover:text-rose-300"
+                className="rounded-[2px] text-emerald-300/80 hover:text-rose-300"
               >
                 <X className="h-3 w-3" aria-hidden="true" />
               </button>
@@ -318,7 +320,7 @@ function ScreenCard({
           ))}
         </div>
 
-        <div className="mt-2 flex max-w-sm gap-2">
+        <div className="mt-2.5 flex max-w-sm gap-2">
           <StudioInput
             id={`screen-state-${screen.id}`}
             type="text"
@@ -336,7 +338,7 @@ function ScreenCard({
           <button
             type="button"
             onClick={handleAddCustomState}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#232a3a] bg-[#161b26] px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-[#334155] hover:text-slate-100"
+            className="liquid-glass-btn inline-flex shrink-0 items-center gap-1 whitespace-nowrap px-2.5 py-1.5 text-xs font-medium"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Estado
@@ -573,51 +575,51 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Summary Bar */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-[#232a3a] bg-[#131720] p-4">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+    <div className="space-y-4">
+      {/* Floating Liquid Glass Summary Bar */}
+      <div className="liquid-glass grid grid-cols-1 divide-y divide-white/[0.08] rounded-[6px] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Flujos totales</span>
-            <GitBranch className="h-4 w-4 text-indigo-400" aria-hidden="true" />
+            <GitBranch className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-slate-100">
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-zinc-100">
             {metrics.totalFlows}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#232a3a] bg-[#131720] p-4">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Pantallas totales</span>
-            <Layers className="h-4 w-4 text-sky-400" aria-hidden="true" />
+            <Layers className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true" />
           </div>
-          <p className="mt-2 font-mono text-2xl font-semibold tabular-nums text-slate-100">
+          <p className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-zinc-100">
             {metrics.totalScreens}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[#232a3a] bg-[#131720] p-4">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Definidas / Validadas</span>
             <CheckCircle2
-              className="h-4 w-4 text-emerald-400"
+              className="h-3.5 w-3.5 text-emerald-400"
               aria-hidden="true"
             />
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
+          <div className="mt-1.5 flex items-baseline gap-2">
             <p className="font-mono text-2xl font-semibold tabular-nums text-emerald-300">
               {metrics.definedOrValidated}
             </p>
-            <span className="font-mono text-xs tabular-nums text-slate-400">
+            <span className="font-mono text-xs tabular-nums text-zinc-400">
               ({metrics.validated} validadas)
             </span>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#232a3a] bg-[#131720] p-4">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="px-5 py-4">
+          <div className="flex items-center justify-between text-xs text-zinc-400">
             <span>Avance de especificación</span>
-            <span className="font-mono text-xs tabular-nums text-slate-300">
+            <span className="font-mono text-xs tabular-nums text-zinc-300">
               {metrics.pending} pendientes
             </span>
           </div>
@@ -632,15 +634,15 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
         title="Flujos y Pantallas por Rol"
         description="Organiza los recorridos clave de cada perfil de usuario, define sus pantallas paso a paso y controla su estado de madurez."
         badge={
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#232a3a] bg-[#1c2230] px-2.5 py-0.5 font-mono text-xs tabular-nums text-slate-300">
-            <Users className="h-3 w-3 text-indigo-400" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] tabular-nums text-zinc-300">
+            <Users className="h-3 w-3 text-zinc-400" aria-hidden="true" />
             {roleTabs.length} {roleTabs.length === 1 ? "rol" : "roles"}
           </span>
         }
       >
         {/* Role Filter Tabs */}
         <div
-          className="mb-5 flex flex-wrap items-center gap-2"
+          className="mb-6 flex flex-wrap items-center gap-1.5"
           role="tablist"
           aria-label="Filtrar flujos por rol"
         >
@@ -649,14 +651,14 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
             role="tab"
             aria-selected={effectiveSelectedRoleId === "all"}
             onClick={() => setSelectedRoleId("all")}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-colors ${
               effectiveSelectedRoleId === "all"
-                ? "border-indigo-500/60 bg-indigo-500/15 text-indigo-200"
-                : "border-[#232a3a] bg-[#0b0d12] text-slate-400 hover:border-[#334155] hover:text-slate-200"
+                ? "border-white/35 bg-white/[0.10] text-white"
+                : "border-white/[0.10] bg-white/[0.03] text-zinc-400 hover:border-white/[0.20] hover:text-zinc-200"
             }`}
           >
             <span>Todos los roles</span>
-            <span className="rounded-full bg-[#1c2230] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-slate-300">
+            <span className="rounded-[3px] bg-white/[0.08] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-zinc-300">
               {project.flows.length}
             </span>
           </button>
@@ -673,14 +675,14 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedRoleId(role.id)}
-                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-colors ${
                   isSelected
-                    ? "border-indigo-500/60 bg-indigo-500/15 text-indigo-200"
-                    : "border-[#232a3a] bg-[#0b0d12] text-slate-400 hover:border-[#334155] hover:text-slate-200"
+                    ? "border-white/35 bg-white/[0.10] text-white"
+                    : "border-white/[0.10] bg-white/[0.03] text-zinc-400 hover:border-white/[0.20] hover:text-zinc-200"
                 }`}
               >
                 <span>{role.name}</span>
-                <span className="rounded-full bg-[#1c2230] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-slate-300">
+                <span className="rounded-[3px] bg-white/[0.08] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-zinc-300">
                   {count}
                 </span>
               </button>
@@ -688,12 +690,12 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
           })}
         </div>
 
-        {/* Add Flow Group Box */}
-        <div className="rounded-xl border border-[#232a3a] bg-[#10141d] p-4">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-300">
+        {/* Add Flow Group Form (De-carded open canvas) */}
+        <div className="border-t border-white/[0.08] pt-5">
+          <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-400">
             Crear nuevo grupo de flujo
           </h3>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div>
               <FieldLabel htmlFor="new-flow-role" label="Rol asociado" />
               {project.brief.roles.length > 0 ? (
@@ -746,7 +748,7 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                 <button
                   type="button"
                   onClick={handleAddFlow}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
+                  className="liquid-glass-btn-primary inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-4 py-2.5 text-xs font-semibold"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                   Nuevo flujo
@@ -778,7 +780,7 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
           description="Crea un grupo de flujo arriba para empezar a mapear las pantallas, elementos clave y estados de este rol."
         />
       ) : (
-        <div className="space-y-6">
+        <div>
           {visibleFlows.map((flow) => {
             const matchedBriefRole = project.brief.roles.find(
               (role) => role.id === flow.roleId,
@@ -792,10 +794,10 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                 title={flow.category || "Flujo sin título"}
                 badge={
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center rounded-full border border-indigo-500/35 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-300">
+                    <span className="inline-flex items-center rounded-[3px] border border-white/[0.16] bg-white/[0.06] px-2 py-0.5 text-[11px] font-medium text-zinc-200">
                       {displayRoleName}
                     </span>
-                    <span className="inline-flex items-center rounded-full border border-[#232a3a] bg-[#1c2230] px-2.5 py-0.5 font-mono text-[11px] tabular-nums text-slate-300">
+                    <span className="inline-flex items-center rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] tabular-nums text-zinc-400">
                       {flow.screens.length}{" "}
                       {flow.screens.length === 1 ? "pantalla" : "pantallas"}
                     </span>
@@ -806,7 +808,7 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                     <button
                       type="button"
                       onClick={() => handleAddScreen(flow.id)}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500/15 px-3 py-1.5 text-xs font-medium text-indigo-200 ring-1 ring-indigo-500/40 transition-colors hover:bg-indigo-500/25"
+                      className="liquid-glass-btn-primary inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-xs font-medium"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                       Agregar pantalla
@@ -815,7 +817,7 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                       type="button"
                       onClick={() => handleDeleteFlow(flow.id)}
                       aria-label={`Eliminar flujo ${flow.category}`}
-                      className="inline-flex items-center gap-1 rounded-xl border border-transparent px-2.5 py-1.5 text-xs text-slate-400 transition-colors hover:border-rose-500/30 hover:bg-rose-500/10 hover:text-rose-300"
+                      className="inline-flex items-center gap-1 whitespace-nowrap rounded-[4px] border border-transparent px-2.5 py-1.5 text-xs text-zinc-400 transition-colors hover:border-rose-500/30 hover:bg-rose-500/10 hover:text-rose-300"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       Eliminar flujo
@@ -824,7 +826,7 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                 }
               >
                 {/* Editable Flow Category Input */}
-                <div className="mb-4 max-w-md">
+                <div className="mb-5 max-w-md">
                   <FieldLabel
                     htmlFor={`flow-cat-${flow.id}`}
                     label="Nombre de la categoría del flujo"
@@ -841,25 +843,25 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                   />
                 </div>
 
-                {/* Screens Stack */}
+                {/* Screens Stack (De-carded hairline rows) */}
                 {flow.screens.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#232a3a] bg-[#0b0d12]/70 px-4 py-8 text-center">
-                    <p className="text-xs text-slate-400">
+                  <div className="flex flex-col items-center justify-center rounded-[4px] border border-dashed border-white/[0.12] bg-white/[0.02] px-4 py-8 text-center">
+                    <p className="text-xs text-zinc-400">
                       Este flujo aún no tiene pantallas definidas.
                     </p>
                     <button
                       type="button"
                       onClick={() => handleAddScreen(flow.id)}
-                      className="mt-3 inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-2 text-xs font-medium text-indigo-200 transition-colors hover:bg-indigo-500/20"
+                      className="liquid-glass-btn-primary mt-3 inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-2 text-xs font-medium"
                     >
                       <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                       Agregar primera pantalla
                     </button>
                   </div>
                 ) : (
-                  <div className="space-y-3.5">
+                  <div className="border-t border-white/[0.08]">
                     {flow.screens.map((screen, index) => (
-                      <ScreenCard
+                      <ScreenRow
                         key={screen.id}
                         screen={screen}
                         index={index}
