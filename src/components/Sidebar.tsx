@@ -324,13 +324,13 @@ export function Sidebar({
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="no-print hidden w-72 shrink-0 lg:block">
+      <aside className="no-print print:hidden hidden w-72 shrink-0 lg:block">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
       {/* Mobile Drawer */}
       {isMobileOpen ? (
-        <div className="no-print fixed inset-0 z-40 flex lg:hidden">
+        <div className="no-print print:hidden fixed inset-0 z-40 flex lg:hidden">
           <div
             className="fixed inset-0 bg-black/70 backdrop-blur-xs"
             onClick={onCloseMobile}

@@ -1,20 +1,15 @@
-import {
-  BookOpen,
-  Bookmark,
-  GitBranch,
-  LayoutGrid,
-  Menu,
-  Palette,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Menu } from "lucide-react";
 import { useCallback, useState } from "react";
 import { ProjectModal } from "./components/ProjectModal.tsx";
 import type { ProjectModalTab } from "./components/ProjectModal.tsx";
 import { Sidebar } from "./components/Sidebar.tsx";
-import {
-  EmptyPlaceholder,
-  ScopeBadge,
-} from "./components/ui/StudioPrimitives.tsx";
+import { ScopeBadge } from "./components/ui/StudioPrimitives.tsx";
+import { BibleModule } from "./modules/BibleModule.tsx";
+import { BrandModule } from "./modules/BrandModule.tsx";
 import { BriefModule } from "./modules/BriefModule.tsx";
+import { FlowsModule } from "./modules/FlowsModule.tsx";
+import { ReferencesModule } from "./modules/ReferencesModule.tsx";
+import { UxPatternsModule } from "./modules/UxPatternsModule.tsx";
 import { useProjectStore } from "./store/useProjectStore.ts";
 import type { ProjectUpdater } from "./store/useProjectStore.ts";
 import type { ModuleId } from "./types/design.ts";
@@ -23,6 +18,15 @@ interface ModuleHeaderMeta {
   title: string;
   subtitle: string;
 }
+
+const MODULE_ORDER: readonly ModuleId[] = [
+  "brief",
+  "brand",
+  "ux",
+  "flows",
+  "references",
+  "bible",
+];
 
 const MODULE_META: Record<ModuleId, ModuleHeaderMeta> = {
   brief: {
@@ -73,6 +77,11 @@ export function App() {
     tab: "create",
   });
 
+  const handleNavigateModule = useCallback((nextModule: ModuleId) => {
+    setActiveModule(nextModule);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
   const handleOpenProjectModal = useCallback((tab: ProjectModalTab) => {
     setIsMobileSidebarOpen(false);
     setProjectModal({ isOpen: true, tab });
@@ -90,6 +99,10 @@ export function App() {
   );
 
   const currentMeta = MODULE_META[activeModule];
+  const currentIndex = MODULE_ORDER.indexOf(activeModule);
+  const previousModule = currentIndex > 0 ? MODULE_ORDER[currentIndex - 1] : null;
+  const nextModule =
+    currentIndex < MODULE_ORDER.length - 1 ? MODULE_ORDER[currentIndex + 1] : null;
 
   const renderActiveModule = () => {
     switch (activeModule) {
@@ -102,59 +115,49 @@ export function App() {
         );
       case "brand":
         return (
-          <EmptyPlaceholder
-            icon={<Palette className="h-6 w-6" aria-hidden="true" />}
-            badge="Próximo módulo"
-            title="Identidad y Dirección de Arte"
-            description="Aquí podrás configurar personalidad de marca, microcopy, logotipo, paleta de colores con verificador WCAG en vivo, escala tipográfica, superficies e iconografía."
+          <BrandModule
+            project={activeProject}
+            onUpdate={handleUpdateActiveProject}
           />
         );
       case "ux":
         return (
-          <EmptyPlaceholder
-            icon={<LayoutGrid className="h-6 w-6" aria-hidden="true" />}
-            badge="Próximo módulo"
-            title="Patrones UX y Especificaciones de Plataforma"
-            description="Aquí definirás patrones compartidos de navegación, overlays, carga, errores, háptica y reglas específicas para Web y aplicaciones móviles."
+          <UxPatternsModule
+            project={activeProject}
+            onUpdate={handleUpdateActiveProject}
           />
         );
       case "flows":
         return (
-          <EmptyPlaceholder
-            icon={<GitBranch className="h-6 w-6" aria-hidden="true" />}
-            badge="Próximo módulo"
-            title="Flujos y Pantallas por Rol"
-            description="Aquí construirás los recorridos y pantallas clave a partir de los roles definidos en Brief y Alcance."
+          <FlowsModule
+            project={activeProject}
+            onUpdate={handleUpdateActiveProject}
           />
         );
       case "references":
         return (
-          <EmptyPlaceholder
-            icon={<Bookmark className="h-6 w-6" aria-hidden="true" />}
-            badge="Próximo módulo"
-            title="Hub de Referencias Curadas"
-            description="Aquí explorarás el directorio de sitios y aplicaciones de referencia y organizarás tus propios enlaces anotados por sección."
+          <ReferencesModule
+            project={activeProject}
+            onUpdate={handleUpdateActiveProject}
           />
         );
       case "bible":
         return (
-          <EmptyPlaceholder
-            icon={<BookOpen className="h-6 w-6" aria-hidden="true" />}
-            badge="Próximo módulo"
-            title="Design Bible y Exportadores"
-            description="Aquí visualizarás la especificación completa de tu sistema y podrás copiar o descargar Markdown para IA, tokens CSS y respaldo JSON."
+          <BibleModule
+            project={activeProject}
+            onNavigate={handleNavigateModule}
           />
         );
     }
   };
 
   return (
-    <div className="flex min-h-screen bg-[#0b0d12] text-slate-100">
+    <div className="flex min-h-screen bg-[#0b0d12] text-slate-100 print:block print:bg-white print:text-slate-900">
       <Sidebar
         projects={projects}
         activeProject={activeProject}
         activeModule={activeModule}
-        onSelectModule={setActiveModule}
+        onSelectModule={handleNavigateModule}
         onSelectProject={selectProject}
         onOpenProjectModal={handleOpenProjectModal}
         onDuplicateProject={duplicateProject}
@@ -165,7 +168,7 @@ export function App() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Sticky Top Header */}
-        <header className="no-print sticky top-0 z-30 border-b border-[#232a3a] bg-[#0b0d12]/85 backdrop-blur-md">
+        <header className="no-print print:hidden sticky top-0 z-30 border-b border-[#232a3a] bg-[#0b0d12]/85 backdrop-blur-md">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <button
@@ -203,7 +206,7 @@ export function App() {
               {activeModule !== "bible" ? (
                 <button
                   type="button"
-                  onClick={() => setActiveModule("bible")}
+                  onClick={() => handleNavigateModule("bible")}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-xs font-medium text-indigo-200 transition-colors hover:bg-indigo-500/25 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
                 >
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
@@ -215,8 +218,46 @@ export function App() {
         </header>
 
         {/* Main Workspace */}
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-8 sm:py-8 print:max-w-none print:px-0 print:py-0">
           {renderActiveModule()}
+
+          {/* Workflow Stepper Footer Navigation */}
+          <nav
+            aria-label="Navegación secuencial de módulos"
+            className="no-print print:hidden mt-10 flex flex-col gap-3 border-t border-[#232a3a] pt-6 sm:flex-row sm:items-center sm:justify-between"
+          >
+            {previousModule ? (
+              <button
+                type="button"
+                onClick={() => handleNavigateModule(previousModule)}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#232a3a] bg-[#131720] px-4 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:border-[#334155] hover:bg-[#1c2230] sm:justify-start"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                <span className="text-slate-400">Módulo anterior:</span>
+                <span className="font-semibold text-slate-100">
+                  {MODULE_META[previousModule].title}
+                </span>
+              </button>
+            ) : (
+              <div />
+            )}
+
+            {nextModule ? (
+              <button
+                type="button"
+                onClick={() => handleNavigateModule(nextModule)}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-500/40 bg-indigo-500/15 px-4 py-2.5 text-xs font-medium text-indigo-100 transition-colors hover:bg-indigo-500/25 sm:justify-end"
+              >
+                <span className="text-indigo-300">Siguiente módulo:</span>
+                <span className="font-semibold">
+                  {MODULE_META[nextModule].title}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            ) : (
+              <div />
+            )}
+          </nav>
         </main>
       </div>
 
