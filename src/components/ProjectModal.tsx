@@ -199,7 +199,7 @@ export function ProjectModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -209,24 +209,24 @@ export function ProjectModal({
         }
       }}
     >
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[#232a3a] bg-[#131720] shadow-2xl shadow-black/60">
+      <div className="liquid-glass flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[10px]">
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-[#232a3a] px-6 py-4">
+        <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-4">
           <div>
             <h2
               id={titleId}
-              className="text-base font-semibold tracking-tight text-slate-100"
+              className="text-base font-semibold tracking-tight text-zinc-100"
             >
               Gestión de Proyectos
             </h2>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <p className="mt-0.5 text-xs text-zinc-400">
               Crea un nuevo sistema desde una plantilla curada o importa un respaldo JSON.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-[#1c2230] hover:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+            className="rounded-[4px] p-1.5 text-zinc-400 transition-colors hover:bg-white/[0.08] hover:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-white/30"
             aria-label="Cerrar ventana"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -234,17 +234,17 @@ export function ProjectModal({
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-2 border-b border-[#232a3a] bg-[#0f131b] px-6 py-2.5">
+        <div className="flex gap-2 border-b border-white/[0.08] bg-white/[0.02] px-6 py-2.5">
           <button
             type="button"
             onClick={() => {
               setActiveTab("create");
               setCreateError(null);
             }}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-[4px] border px-3.5 py-1.5 text-xs font-medium transition-colors ${
               activeTab === "create"
-                ? "bg-indigo-500/15 text-indigo-300 ring-1 ring-indigo-500/40"
-                : "text-slate-400 hover:bg-[#1c2230] hover:text-slate-200"
+                ? "border-white/25 bg-white/[0.10] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                : "border-transparent text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200"
             }`}
           >
             <FolderPlus className="h-3.5 w-3.5" aria-hidden="true" />
@@ -256,10 +256,10 @@ export function ProjectModal({
               setActiveTab("import");
               setImportError(null);
             }}
-            className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 rounded-[4px] border px-3.5 py-1.5 text-xs font-medium transition-colors ${
               activeTab === "import"
-                ? "bg-indigo-500/15 text-indigo-300 ring-1 ring-indigo-500/40"
-                : "text-slate-400 hover:bg-[#1c2230] hover:text-slate-200"
+                ? "border-white/25 bg-white/[0.10] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                : "border-transparent text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-200"
             }`}
           >
             <FileJson className="h-3.5 w-3.5" aria-hidden="true" />
@@ -311,29 +311,29 @@ export function ProjectModal({
                         key={template.id}
                         type="button"
                         onClick={() => handleSelectTemplate(template.id)}
-                        className={`group flex flex-col justify-between rounded-xl border p-3.5 text-left transition-all ${
+                        className={`group flex flex-col justify-between rounded-[4px] border p-3.5 text-left transition-all ${
                           isSelected
-                            ? "border-indigo-500/70 bg-indigo-500/10 ring-1 ring-indigo-500/30"
-                            : "border-[#232a3a] bg-[#0b0d12] hover:border-[#334155] hover:bg-[#10141d]"
+                            ? "border-white/35 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
+                            : "border-white/[0.08] bg-white/[0.025] hover:border-white/[0.18] hover:bg-white/[0.05]"
                         }`}
                       >
                         <div>
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <span className="text-sm font-semibold text-slate-100">
+                              <span className="text-sm font-semibold text-zinc-100">
                                 {template.title}
                               </span>
                             </div>
-                            <span className="shrink-0 rounded-full border border-[#232a3a] bg-[#1c2230] px-2 py-0.5 text-[10px] font-medium text-slate-300">
+                            <span className="shrink-0 rounded-[3px] border border-white/[0.10] bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-zinc-300">
                               {template.badge}
                             </span>
                           </div>
-                          <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                          <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
                             {template.description}
                           </p>
                         </div>
 
-                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#232a3a]/70 pt-2.5">
+                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/[0.08] pt-2.5">
                           <div className="flex flex-wrap gap-1">
                             {template.recommendedScopes.map((scope) => (
                               <ScopeBadge key={scope} scope={scope} size="sm" />
@@ -346,7 +346,7 @@ export function ProjectModal({
                             {template.previewColors.map((hex, index) => (
                               <span
                                 key={`${template.id}-${index}`}
-                                className="h-3.5 w-3.5 rounded-full border border-white/15"
+                                className="h-3 w-3 rounded-[2px] border border-white/20"
                                 style={{ backgroundColor: hex }}
                               />
                             ))}
@@ -375,27 +375,32 @@ export function ProjectModal({
                         type="button"
                         onClick={() => handleToggleScope(option.id)}
                         aria-pressed={isActive}
-                        className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition-all ${
+                        className={`flex items-start gap-2.5 rounded-[4px] border p-3 text-left transition-all ${
                           isActive
-                            ? "border-indigo-500/60 bg-[#1c2230] text-slate-100"
-                            : "border-[#232a3a] bg-[#0b0d12] text-slate-400 hover:border-[#334155] hover:text-slate-200"
+                            ? "border-white/35 bg-white/[0.08] text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                            : "border-white/[0.08] bg-white/[0.025] text-zinc-400 hover:border-white/[0.18] hover:text-zinc-200"
                         }`}
                       >
                         <div
-                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                          className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border ${
                             isActive
-                              ? "border-indigo-400 bg-indigo-500 text-white"
-                              : "border-[#334155] bg-[#131720] text-transparent"
+                              ? "border-white/60 bg-white text-[#06080b]"
+                              : "border-white/[0.18] bg-white/[0.03] text-transparent"
                           }`}
                         >
-                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                          <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 text-xs font-semibold">
-                            <Icon className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+                            <Icon
+                              className={`h-3.5 w-3.5 ${
+                                isActive ? "text-zinc-100" : "text-zinc-400"
+                              }`}
+                              aria-hidden="true"
+                            />
                             <span>{option.label}</span>
                           </div>
-                          <p className="mt-0.5 text-[11px] leading-snug text-slate-400">
+                          <p className="mt-0.5 text-[11px] leading-snug text-zinc-400">
                             {option.description}
                           </p>
                         </div>
@@ -408,7 +413,7 @@ export function ProjectModal({
               {createError ? (
                 <div
                   role="alert"
-                  className="flex items-center gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
+                  className="flex items-center gap-2 rounded-[4px] border border-rose-400/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
                 >
                   <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
                   <span>{createError}</span>
@@ -417,17 +422,17 @@ export function ProjectModal({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-2.5 border-t border-[#232a3a] bg-[#0f131b] px-6 py-3.5">
+            <div className="flex items-center justify-end gap-2.5 border-t border-white/[0.08] bg-white/[0.02] px-6 py-3.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-[#232a3a] bg-[#131720] px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:bg-[#1c2230] hover:text-slate-100"
+                className="liquid-glass-btn px-4 py-2 text-xs font-medium"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
+                className="liquid-glass-btn-primary inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold"
               >
                 <FolderPlus className="h-3.5 w-3.5" aria-hidden="true" />
                 Crear proyecto
@@ -455,17 +460,17 @@ export function ProjectModal({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#334155] bg-[#0b0d12] px-4 py-7 text-center transition-colors hover:border-indigo-500/60 hover:bg-[#10141d]"
+                  className="flex w-full flex-col items-center justify-center gap-2 rounded-[4px] border border-dashed border-white/[0.16] bg-white/[0.02] px-4 py-7 text-center transition-colors hover:border-white/35 hover:bg-white/[0.05]"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#232a3a] bg-[#1c2230] text-indigo-400">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-white/[0.12] bg-white/[0.05] text-zinc-200">
                     <Upload className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <div className="text-xs font-medium text-slate-200">
+                  <div className="text-xs font-medium text-zinc-200">
                     {importFileName
                       ? `Archivo cargado: ${importFileName}`
                       : "Haz clic para seleccionar un archivo .json"}
                   </div>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-zinc-400">
                     Se validará la estructura completa del proyecto antes de importarlo.
                   </p>
                 </button>
@@ -494,7 +499,7 @@ export function ProjectModal({
               {importError ? (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
+                  className="flex items-start gap-2 rounded-[4px] border border-rose-400/30 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" aria-hidden="true" />
                   <span>{importError}</span>
@@ -502,17 +507,17 @@ export function ProjectModal({
               ) : null}
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 border-t border-[#232a3a] bg-[#0f131b] px-6 py-3.5">
+            <div className="flex items-center justify-end gap-2.5 border-t border-white/[0.08] bg-white/[0.02] px-6 py-3.5">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl border border-[#232a3a] bg-[#131720] px-4 py-2 text-xs font-medium text-slate-300 transition-colors hover:bg-[#1c2230] hover:text-slate-100"
+                className="liquid-glass-btn px-4 py-2 text-xs font-medium"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 rounded-xl bg-indigo-500 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
+                className="liquid-glass-btn-primary inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold"
               >
                 <FileJson className="h-3.5 w-3.5" aria-hidden="true" />
                 Importar proyecto

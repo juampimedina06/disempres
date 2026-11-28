@@ -28,18 +28,18 @@ export function SectionCard({
   return (
     <section
       id={id}
-      className={`rounded-2xl border border-[#232a3a] bg-[#131720] p-5 sm:p-6 shadow-lg shadow-black/20 ${className}`}
+      className={`border-b border-white/[0.08] py-8 first:pt-2 last:border-b-0 ${className}`}
     >
-      <div className="mb-5 flex flex-col gap-3 border-b border-[#232a3a]/80 pb-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-base font-semibold tracking-tight text-slate-100">
+            <h2 className="text-[15px] font-semibold tracking-tight text-zinc-100">
               {title}
             </h2>
             {badge}
           </div>
           {description ? (
-            <p className="mt-1 text-sm leading-relaxed text-slate-400">
+            <p className="mt-1 text-xs leading-relaxed text-zinc-400 sm:text-sm">
               {description}
             </p>
           ) : null}
@@ -70,22 +70,22 @@ export function FieldLabel({
     <div className={`mb-1.5 flex flex-col gap-0.5 ${className}`}>
       <label
         htmlFor={htmlFor}
-        className="text-xs font-medium tracking-wide text-slate-200"
+        className="text-xs font-medium tracking-wide text-zinc-200"
       >
         {label}
         {required ? (
-          <span className="ml-1 text-indigo-400" aria-hidden="true">
+          <span className="ml-1 text-zinc-400" aria-hidden="true">
             *
           </span>
         ) : null}
       </label>
-      {hint ? <p className="text-xs text-slate-400">{hint}</p> : null}
+      {hint ? <p className="text-xs leading-relaxed text-zinc-400">{hint}</p> : null}
     </div>
   );
 }
 
 const BASE_CONTROL_CLASSES =
-  "w-full rounded-xl border border-[#232a3a] bg-[#0b0d12] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition-colors hover:border-[#334155] focus:border-indigo-500/70 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:opacity-50";
+  "w-full rounded-[4px] border border-white/[0.10] bg-white/[0.03] px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition-colors hover:border-white/[0.18] focus:border-white/40 focus:bg-white/[0.05] focus:outline-none focus:ring-1 focus:ring-white/20 disabled:cursor-not-allowed disabled:opacity-45";
 
 export function StudioInput({
   className = "",
@@ -121,7 +121,7 @@ export function StudioSelect({
   return (
     <select
       {...props}
-      className={`${BASE_CONTROL_CLASSES} cursor-pointer ${className}`}
+      className={`${BASE_CONTROL_CLASSES} cursor-pointer [&_option]:bg-[#0c0f15] [&_option]:text-zinc-100 ${className}`}
     >
       {children}
     </select>
@@ -135,17 +135,17 @@ const SCOPE_META: Record<
   brand: {
     label: "Marca",
     badgeClasses:
-      "border-amber-500/30 bg-amber-500/10 text-amber-300",
+      "border-amber-300/25 bg-amber-300/[0.07] text-amber-200/90",
   },
   web: {
     label: "Web",
     badgeClasses:
-      "border-sky-500/30 bg-sky-500/10 text-sky-300",
+      "border-sky-300/25 bg-sky-300/[0.07] text-sky-200/90",
   },
   app: {
     label: "App",
     badgeClasses:
-      "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+      "border-emerald-300/25 bg-emerald-300/[0.07] text-emerald-200/90",
   },
 };
 
@@ -162,11 +162,11 @@ export function ScopeBadge({
 }: ScopeBadgeProps) {
   const meta = SCOPE_META[scope];
   const sizeClasses =
-    size === "md" ? "px-2.5 py-1 text-xs" : "px-2 py-0.5 text-[11px]";
+    size === "md" ? "px-2 py-0.5 text-[11px]" : "px-1.5 py-0.5 text-[10px]";
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border font-medium tracking-wide ${meta.badgeClasses} ${sizeClasses} ${className}`}
+      className={`inline-flex items-center rounded-[3px] border font-mono font-medium uppercase tracking-[0.08em] ${meta.badgeClasses} ${sizeClasses} ${className}`}
     >
       {meta.label}
     </span>
@@ -187,28 +187,25 @@ export function ProgressBar({
   className = "",
 }: ProgressBarProps) {
   const clamped = Math.max(0, Math.min(100, Math.round(value)));
-  const heightClass = size === "xs" ? "h-1" : "h-1.5";
-  const fillClass =
-    clamped === 100
-      ? "bg-emerald-400"
-      : "bg-gradient-to-r from-indigo-500 to-sky-400";
+  const heightClass = size === "xs" ? "h-[2px]" : "h-[3px]";
+  const fillClass = clamped === 100 ? "bg-emerald-400" : "bg-white/85";
 
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
       <div
-        className={`w-full overflow-hidden rounded-full bg-[#1c2230] ${heightClass}`}
+        className={`w-full overflow-hidden rounded-[1px] bg-white/[0.08] ${heightClass}`}
         role="progressbar"
         aria-valuenow={clamped}
         aria-valuemin={0}
         aria-valuemax={100}
       >
         <div
-          className={`h-full rounded-full transition-all duration-300 ${fillClass}`}
+          className={`h-full rounded-[1px] transition-all duration-300 ${fillClass}`}
           style={{ width: `${clamped}%` }}
         />
       </div>
       {showLabel ? (
-        <span className="shrink-0 font-mono text-xs tabular-nums text-slate-300">
+        <span className="shrink-0 font-mono text-xs tabular-nums text-zinc-300">
           {clamped}%
         </span>
       ) : null}
@@ -232,19 +229,19 @@ export function EmptyPlaceholder({
   action,
 }: EmptyPlaceholderProps) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#232a3a] bg-[#131720]/70 px-6 py-16 text-center">
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#232a3a] bg-[#1c2230] text-indigo-400">
+    <div className="liquid-glass-subtle flex flex-col items-center justify-center rounded-[6px] border border-dashed border-white/[0.12] px-6 py-16 text-center">
+      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-[4px] border border-white/[0.12] bg-white/[0.04] text-zinc-200">
         {icon}
       </div>
       {badge ? (
-        <span className="mb-3 inline-flex items-center rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-300">
+        <span className="mb-3 inline-flex items-center rounded-[3px] border border-white/[0.12] bg-white/[0.05] px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-zinc-300">
           {badge}
         </span>
       ) : null}
-      <h2 className="text-lg font-semibold tracking-tight text-slate-100">
+      <h2 className="text-base font-semibold tracking-tight text-zinc-100">
         {title}
       </h2>
-      <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-400">
+      <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-400">
         {description}
       </p>
       {action ? <div className="mt-6">{action}</div> : null}

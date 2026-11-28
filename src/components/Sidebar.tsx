@@ -109,23 +109,23 @@ export function Sidebar({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col border-r border-[#232a3a] bg-[#0e1118]">
+    <div className="liquid-glass flex h-full flex-col rounded-none border-0 border-r border-white/[0.10]">
       {/* Brand Header */}
-      <div className="flex items-center justify-between border-b border-[#232a3a] px-4 py-4">
+      <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#232a3a] bg-[#1c2230] text-indigo-400">
+          <div className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-white/[0.12] bg-white/[0.05] text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
             <Compass className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold tracking-tight text-slate-100">
+              <span className="text-sm font-semibold tracking-tight text-zinc-100">
                 Design Studio
               </span>
-              <span className="rounded-full border border-[#232a3a] bg-[#131720] px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+              <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.08em] text-zinc-400">
                 Local-First
               </span>
             </div>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-zinc-400">
               Definición de Diseño
             </p>
           </div>
@@ -133,7 +133,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={onCloseMobile}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-[#1c2230] hover:text-slate-100 lg:hidden"
+          className="rounded-[4px] p-1.5 text-zinc-400 transition-colors hover:bg-white/[0.08] hover:text-zinc-100 lg:hidden"
           aria-label="Cerrar menú lateral"
         >
           <X className="h-4 w-4" aria-hidden="true" />
@@ -141,10 +141,10 @@ export function Sidebar({
       </div>
 
       {/* Project Switcher & Quick Actions */}
-      <div className="border-b border-[#232a3a] px-4 py-4">
+      <div className="border-b border-white/[0.08] px-4 py-4">
         <label
           htmlFor="sidebar-project-select"
-          className="mb-1.5 block text-[11px] font-medium uppercase tracking-wider text-slate-400"
+          className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-zinc-400"
         >
           Proyecto activo
         </label>
@@ -166,7 +166,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={() => onOpenProjectModal("create")}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-2.5 py-1.5 text-[11px] font-medium text-indigo-200 transition-colors hover:bg-indigo-500/25"
+            className="liquid-glass-btn-primary inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Nuevo
@@ -174,7 +174,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={() => onDuplicateProject(activeProject.id)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#232a3a] bg-[#131720] px-2.5 py-1.5 text-[11px] font-medium text-slate-300 transition-colors hover:bg-[#1c2230] hover:text-slate-100"
+            className="liquid-glass-btn inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium"
           >
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
             Duplicar
@@ -182,7 +182,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={() => onOpenProjectModal("import")}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#232a3a] bg-[#131720] px-2.5 py-1.5 text-[11px] font-medium text-slate-300 transition-colors hover:bg-[#1c2230] hover:text-slate-100"
+            className="liquid-glass-btn inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium"
           >
             <Upload className="h-3.5 w-3.5" aria-hidden="true" />
             Importar JSON
@@ -196,7 +196,7 @@ export function Sidebar({
                 ? "Eliminar proyecto activo"
                 : "Debe existir al menos un proyecto en el estudio"
             }
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#232a3a] bg-[#131720] px-2.5 py-1.5 text-[11px] font-medium text-slate-300 transition-colors hover:border-rose-500/40 hover:bg-rose-500/10 hover:text-rose-200 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#232a3a] disabled:hover:bg-[#131720] disabled:hover:text-slate-300"
+            className="liquid-glass-btn inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium hover:border-rose-400/40 hover:bg-rose-500/15 hover:text-rose-200"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             Eliminar
@@ -206,7 +206,7 @@ export function Sidebar({
         {confirmingDelete && canDelete ? (
           <div
             role="alert"
-            className="mt-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 p-2.5"
+            className="mt-2.5 rounded-[4px] border border-rose-400/30 bg-rose-500/[0.08] p-2.5"
           >
             <p className="text-[11px] leading-snug text-rose-200">
               ¿Eliminar <strong className="font-semibold">{activeProject.name}</strong>? Esta acción no se puede deshacer.
@@ -215,7 +215,7 @@ export function Sidebar({
               <button
                 type="button"
                 onClick={() => setConfirmingDelete(false)}
-                className="rounded-md border border-[#232a3a] bg-[#131720] px-2 py-1 text-[11px] font-medium text-slate-300 hover:bg-[#1c2230]"
+                className="liquid-glass-btn px-2 py-1 text-[11px] font-medium"
               >
                 Cancelar
               </button>
@@ -225,7 +225,7 @@ export function Sidebar({
                   setConfirmingDelete(false);
                   onDeleteProject(activeProject.id);
                 }}
-                className="rounded-md bg-rose-600 px-2 py-1 text-[11px] font-semibold text-white hover:bg-rose-500"
+                className="rounded-[3px] border border-rose-400/40 bg-rose-500/80 px-2 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-rose-500"
               >
                 Confirmar
               </button>
@@ -234,10 +234,12 @@ export function Sidebar({
         ) : null}
 
         {/* Overall Completion */}
-        <div className="mt-4 rounded-xl border border-[#232a3a]/80 bg-[#131720] p-3">
-          <div className="mb-1.5 flex items-center justify-between text-xs">
-            <span className="font-medium text-slate-300">Progreso general</span>
-            <span className="font-mono text-xs font-semibold tabular-nums text-indigo-300">
+        <div className="mt-4 border-t border-white/[0.08] pt-3.5">
+          <div className="mb-2 flex items-center justify-between text-xs">
+            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-zinc-400">
+              Progreso general
+            </span>
+            <span className="font-mono text-xs font-semibold tabular-nums text-zinc-100">
               {overallCompletion}%
             </span>
           </div>
@@ -250,7 +252,7 @@ export function Sidebar({
         aria-label="Módulos del estudio"
         className="flex-1 space-y-1 overflow-y-auto px-3 py-4"
       >
-        <div className="px-2 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">
+        <div className="px-2 pb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-zinc-400">
           Módulos
         </div>
         {NAV_ITEMS.map((item) => {
@@ -267,18 +269,18 @@ export function Sidebar({
               type="button"
               onClick={() => handleSelectNav(item.id)}
               aria-current={isActive ? "page" : undefined}
-              className={`group flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2.5 text-left transition-all ${
+              className={`group flex w-full items-center justify-between gap-2.5 rounded-[4px] border px-3 py-2.5 text-left transition-all ${
                 isActive
-                  ? "bg-[#1c2230] text-slate-50 ring-1 ring-indigo-500/40"
-                  : "text-slate-400 hover:bg-[#131720] hover:text-slate-200"
+                  ? "border-white/[0.16] border-l-2 border-l-white bg-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
+                  : "border-transparent text-zinc-400 hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-zinc-200"
               }`}
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <Icon
                   className={`h-4 w-4 shrink-0 ${
                     isActive
-                      ? "text-indigo-400"
-                      : "text-slate-500 group-hover:text-slate-300"
+                      ? "text-white"
+                      : "text-zinc-500 group-hover:text-zinc-300"
                   }`}
                   aria-hidden="true"
                 />
@@ -286,19 +288,23 @@ export function Sidebar({
                   <div className="truncate text-xs font-semibold">
                     {item.label}
                   </div>
-                  <div className="truncate text-[11px] text-slate-500">
+                  <div
+                    className={`truncate text-[11px] ${
+                      isActive ? "text-zinc-300" : "text-zinc-400"
+                    }`}
+                  >
                     {item.shortHint}
                   </div>
                 </div>
               </div>
 
               <span
-                className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10px] font-medium tabular-nums ${
+                className={`shrink-0 rounded-[3px] border px-1.5 py-0.5 font-mono text-[10px] font-medium tabular-nums ${
                   item.id === "bible"
-                    ? "border border-indigo-500/30 bg-indigo-500/10 text-indigo-300"
+                    ? "border-white/[0.18] bg-white/[0.08] text-zinc-100"
                     : percent === 100
-                      ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                      : "border border-[#232a3a] bg-[#0b0d12] text-slate-400"
+                      ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300"
+                      : "border-white/[0.08] bg-white/[0.03] text-zinc-400"
                 }`}
               >
                 {item.id === "bible" ? "Spec" : `${percent}%`}
@@ -309,8 +315,8 @@ export function Sidebar({
       </nav>
 
       {/* Autosave Footer */}
-      <div className="border-t border-[#232a3a] px-4 py-3">
-        <div className="flex items-center gap-2 text-[11px] text-slate-400">
+      <div className="border-t border-white/[0.08] px-4 py-3">
+        <div className="flex items-center gap-2 text-[11px] text-zinc-400">
           <CheckCircle2
             className="h-3.5 w-3.5 shrink-0 text-emerald-400"
             aria-hidden="true"
@@ -324,7 +330,7 @@ export function Sidebar({
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="no-print print:hidden hidden w-72 shrink-0 lg:block">
+      <aside className="no-print print:hidden relative z-20 hidden w-72 shrink-0 lg:block">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
@@ -332,7 +338,7 @@ export function Sidebar({
       {isMobileOpen ? (
         <div className="no-print print:hidden fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
             onClick={onCloseMobile}
             aria-hidden="true"
           />
