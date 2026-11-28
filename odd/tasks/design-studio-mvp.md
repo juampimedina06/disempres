@@ -29,12 +29,12 @@ When starting a brand, web product, or mobile app, design decisions (identity, t
   - **Commit**: `0064bb6` (`chore(scaffold): initialize vite react typescript tailwind and vitest studio`)
   - **RDD Assessment**: `unavailable` (antigravity runtime is not eligible for immutable receipt review; ordinary checks verified)
 
-- [ ] **T2 — Domain schema, WCAG contrast engine, templates & exporters**
+- [x] **T2 — Domain schema, WCAG contrast engine, templates & exporters**
   - **Route**: `delegated` (Model: `pro`) — Writer trigger (architectural core across multiple files).
   - **Scope**: Complete TypeScript domain model (`DesignProject`, `BrandIdentity`, `ColorSystem`, `TypographySystem`, `SurfaceSystem`, `IconographySystem`, `UxPatterns`, `PlatformSpecs`, `RoleFlow`, `ReferenceItem`), WCAG 2.1 contrast ratio & AA/AAA checker (`src/utils/contrast.ts`), starter templates (General, Movilidad/Transporte con roles Pasajero y Conductor, SaaS B2B, Fintech, E-commerce), curated reference catalog (Mobbin, Dribbble, Behance, Awwwards, Godly, apps by vertical), `localStorage` multi-project store (`src/store/useProjectStore.ts`), and exporters (`Markdown AI-ready spec`, `CSS Custom Properties / Tailwind tokens`, `JSON backup`) with unit tests.
-  - **Acceptance Criteria**: All domain logic, WCAG math, and exporters covered by passing Vitest unit tests; `npm run typecheck` and `npm run build` pass.
-  - **Commit**: _pending_
-  - **RDD Assessment**: _pending_
+  - **Acceptance Criteria**: All domain logic, WCAG math, and exporters covered by passing Vitest unit tests (23/23 PASS); `npm run typecheck` and `npm run build` pass.
+  - **Commit**: `e5bdbeb` (`feat(core): add domain schema, wcag contrast engine, templates, store and exporters`)
+  - **RDD Assessment**: `unavailable` (antigravity runtime is not eligible for immutable receipt review; ordinary checks verified)
 
 - [ ] **T3 — App shell, project manager & Brief/Scope studio**
   - **Route**: `delegated` (Model: `inherit`) — Writer trigger (multi-component UI).
