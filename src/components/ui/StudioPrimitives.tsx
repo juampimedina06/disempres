@@ -28,7 +28,7 @@ export function SectionCard({
   return (
     <section
       id={id}
-      className={`border-b border-white/[0.08] py-8 first:pt-2 last:border-b-0 ${className}`}
+      className={`print-avoid-break mb-5 rounded-[6px] border border-white/[0.07] bg-white/[0.012] px-5 py-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] sm:px-7 sm:py-7 print:border-slate-200 print:bg-transparent print:shadow-none ${className}`}
     >
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">

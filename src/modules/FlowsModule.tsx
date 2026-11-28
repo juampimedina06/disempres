@@ -658,7 +658,7 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
             }`}
           >
             <span>Todos los roles</span>
-            <span className="rounded-[3px] bg-white/[0.08] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-zinc-300">
+            <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-zinc-300">
               {project.flows.length}
             </span>
           </button>
@@ -682,7 +682,7 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                 }`}
               >
                 <span>{role.name}</span>
-                <span className="rounded-[3px] bg-white/[0.08] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-zinc-300">
+                <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-zinc-300">
                   {count}
                 </span>
               </button>

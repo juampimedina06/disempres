@@ -234,3 +234,10 @@ body {
     page-break-inside: avoid;
   }
 }
+
+/* Calm hairline polish: soft frames on the shared glass surfaces */
+.liquid-glass-subtle { border-color: rgba(255, 255, 255, 0.10); }
+.liquid-glass { border-color: rgba(255, 255, 255, 0.12); }
+input:not([type='range']):not([type='color']), textarea, select { border-color: rgba(255, 255, 255, 0.12); }
+input:not([type='range']):not([type='color']):hover, textarea:hover, select:hover { border-color: rgba(255, 255, 255, 0.20); }
+
