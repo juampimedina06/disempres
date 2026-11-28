@@ -47,8 +47,8 @@ function renderStylePreviewIcon(
   if (style === "solid") {
     return (
       <div
-        className="flex h-8 w-8 items-center justify-center rounded-lg"
-        style={{ backgroundColor: accentHex, color: "#0B0D12" }}
+        className="flex h-8 w-8 items-center justify-center rounded-[4px]"
+        style={{ backgroundColor: accentHex, color: "#06080b" }}
       >
         <IconComponent
           className="h-4 w-4"
@@ -64,7 +64,7 @@ function renderStylePreviewIcon(
   if (style === "duotone") {
     return (
       <div
-        className="flex h-8 w-8 items-center justify-center rounded-lg border"
+        className="flex h-8 w-8 items-center justify-center rounded-[4px] border"
         style={{
           borderColor: `${accentHex}55`,
           backgroundColor: `${accentHex}1F`,
@@ -83,7 +83,7 @@ function renderStylePreviewIcon(
   }
 
   return (
-    <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#232a3a] bg-[#131720] text-slate-200">
+    <div className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-white/[0.12] bg-white/[0.04] text-zinc-200">
       <IconComponent
         className="h-4 w-4"
         strokeWidth={strokeWidth}
@@ -102,19 +102,19 @@ export function IconographyPanel({
     colors.defaultTheme === "light" ? colors.light.primary : colors.dark.primary;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-2">
       {/* Section 1: Icon Style Cards & Live Stroke Preview */}
       <SectionCard
         title="Sistema de Iconografía"
         description="Elige la familia de trazo y ajusta el grosor exacto con previsualización directa de iconos."
         badge={
-          <span className="inline-flex items-center gap-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 font-mono text-[11px] tabular-nums text-indigo-300">
-            <PenTool className="h-3 w-3" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-white/[0.12] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] tabular-nums text-zinc-200">
+            <PenTool className="h-3 w-3 text-zinc-400" aria-hidden="true" />
             {iconography.strokeWidthPx}px trazo
           </span>
         }
       >
-        {/* 4 Icon Style Cards */}
+        {/* 4 Icon Style Selector Tiles */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ICON_STYLE_OPTIONS.map((option) => {
             const selected = iconography.style === option.value;
@@ -133,29 +133,29 @@ export function IconographyPanel({
                     strokeWidthPx: option.recommendedStroke,
                   })
                 }
-                className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-all ${
+                className={`flex flex-col justify-between rounded-[4px] border p-4 text-left transition-all ${
                   selected
-                    ? "border-indigo-500/70 bg-indigo-500/10 ring-1 ring-indigo-500/30"
-                    : "border-[#232a3a] bg-[#0b0d12] hover:border-[#334155]"
+                    ? "border-white/35 bg-white/[0.10] text-white"
+                    : "border-white/[0.08] bg-white/[0.015] hover:border-white/[0.20] hover:bg-white/[0.03]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-slate-100">
+                    <span className="text-xs font-semibold text-zinc-100">
                       {option.label}
                     </span>
                     <div
-                      className={`flex h-5 w-5 items-center justify-center rounded-md border ${
+                      className={`flex h-4 w-4 items-center justify-center rounded-[3px] border ${
                         selected
-                          ? "border-indigo-400 bg-indigo-500 text-white"
-                          : "border-[#334155] bg-[#131720] text-transparent"
+                          ? "border-white/60 bg-white text-[#06080b]"
+                          : "border-white/[0.18] bg-transparent text-transparent"
                       }`}
                     >
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Check className="h-3 w-3" aria-hidden="true" />
                     </div>
                   </div>
 
-                  {/* Mini 3-icon preview inside card */}
+                  {/* Mini 3-icon preview */}
                   <div className="mt-3 flex items-center gap-2">
                     {renderStylePreviewIcon(
                       option.value,
@@ -177,12 +177,12 @@ export function IconographyPanel({
                     )}
                   </div>
 
-                  <p className="mt-3 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-3 text-xs leading-relaxed text-zinc-400">
                     {option.description}
                   </p>
                 </div>
 
-                <div className="mt-3 border-t border-[#232a3a]/70 pt-2 font-mono text-[11px] tabular-nums text-slate-400">
+                <div className="mt-3 border-t border-white/[0.08] pt-2 font-mono text-[11px] tabular-nums text-zinc-400">
                   Trazo: {cardStroke}px
                 </div>
               </button>
@@ -190,17 +190,17 @@ export function IconographyPanel({
           })}
         </div>
 
-        {/* Stroke Width Slider + Live Full Showcase */}
-        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4 lg:col-span-5">
-            <div className="mb-2 flex items-center justify-between">
+        {/* Stroke Width Slider + Live Full Showcase Stage */}
+        <div className="mt-7 grid grid-cols-1 gap-8 border-t border-white/[0.08] pt-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="mb-2.5 flex items-center justify-between">
               <label
                 htmlFor="icon-stroke-width"
-                className="text-xs font-semibold text-slate-100"
+                className="text-xs font-semibold text-zinc-100"
               >
                 Grosor de trazo (stroke-width)
               </label>
-              <span className="font-mono text-xs tabular-nums text-indigo-300">
+              <span className="font-mono text-xs tabular-nums text-zinc-100">
                 {iconography.strokeWidthPx.toFixed(2)}px
               </span>
             </div>
@@ -217,31 +217,31 @@ export function IconographyPanel({
                   strokeWidthPx: Number(event.target.value),
                 })
               }
-              className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[#1c2230] accent-indigo-500"
+              className="h-1 w-full cursor-pointer appearance-none rounded-[2px] bg-white/[0.14] accent-white"
             />
 
-            <div className="mt-2 flex justify-between text-[11px] text-slate-500">
+            <div className="mt-2.5 flex justify-between text-[11px] text-zinc-500">
               <span>1.00px fino</span>
               <span>1.75px</span>
               <span>2.50px robusto</span>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4 lg:col-span-7">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="text-xs font-semibold text-slate-200">
+          <div className="liquid-glass-subtle rounded-[6px] p-4 lg:col-span-7">
+            <div className="mb-3 flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
+              <span className="text-xs font-semibold text-zinc-100">
                 Muestrario en vivo (Lucide React)
               </span>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-zinc-400">
                 estilo: {iconography.style} · {iconography.strokeWidthPx}px
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+            <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
               {PREVIEW_ICONS.map(({ name, Icon }) => (
                 <div
                   key={name}
-                  className="flex flex-col items-center gap-2 rounded-xl border border-[#232a3a]/80 bg-[#131720] px-2 py-3 text-center"
+                  className="flex flex-col items-center gap-2 py-2 text-center"
                 >
                   {renderStylePreviewIcon(
                     iconography.style,
@@ -249,7 +249,7 @@ export function IconographyPanel({
                     Icon,
                     activeAccent,
                   )}
-                  <span className="text-[11px] text-slate-400">{name}</span>
+                  <span className="text-[11px] text-zinc-400">{name}</span>
                 </div>
               ))}
             </div>
@@ -262,8 +262,8 @@ export function IconographyPanel({
         title="Medio Visual, Fotografía y Mapas"
         description="Define el lenguaje de imágenes, ilustraciones o dirección geoespacial que acompaña a la interfaz."
         badge={
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#232a3a] bg-[#1c2230] px-2.5 py-0.5 text-[11px] text-slate-300">
-            <Camera className="h-3 w-3 text-indigo-400" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-white/[0.12] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-zinc-200">
+            <Camera className="h-3 w-3 text-zinc-400" aria-hidden="true" />
             Dirección de arte
           </span>
         }
@@ -272,7 +272,7 @@ export function IconographyPanel({
           label="Medio visual predominante"
           hint="Recurso gráfico principal para estados vacíos, héroes y comunicación de marca."
         />
-        <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {VISUAL_MEDIUM_OPTIONS.map((option) => {
             const selected = iconography.visualMedium === option.value;
             return (
@@ -283,28 +283,28 @@ export function IconographyPanel({
                 onClick={() =>
                   onUpdateIconography({ visualMedium: option.value })
                 }
-                className={`flex flex-col justify-between rounded-xl border p-3.5 text-left transition-all ${
+                className={`flex flex-col justify-between rounded-[4px] border p-3.5 text-left transition-all ${
                   selected
-                    ? "border-indigo-500/70 bg-indigo-500/10 ring-1 ring-indigo-500/30"
-                    : "border-[#232a3a] bg-[#0b0d12] hover:border-[#334155]"
+                    ? "border-white/35 bg-white/[0.10] text-white"
+                    : "border-white/[0.08] bg-white/[0.015] hover:border-white/[0.20] hover:bg-white/[0.03]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-slate-100">
+                    <span className="text-xs font-semibold text-zinc-100">
                       {option.label}
                     </span>
                     <div
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[3px] border ${
                         selected
-                          ? "border-indigo-400 bg-indigo-500 text-white"
-                          : "border-[#334155] bg-[#131720] text-transparent"
+                          ? "border-white/60 bg-white text-[#06080b]"
+                          : "border-white/[0.18] bg-transparent text-transparent"
                       }`}
                     >
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      <Check className="h-3 w-3" aria-hidden="true" />
                     </div>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-400">
                     {option.description}
                   </p>
                 </div>
@@ -313,7 +313,7 @@ export function IconographyPanel({
           })}
         </div>
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div>
             <FieldLabel
               htmlFor="iconography-imagery-guidelines"

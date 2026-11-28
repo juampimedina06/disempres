@@ -170,7 +170,7 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div>
       {/* Section 1: Project Identity & Scope */}
       <SectionCard
         title="Identidad del Proyecto y Alcance"
@@ -183,7 +183,7 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
           </div>
         }
       >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <div>
             <FieldLabel
               htmlFor="brief-project-name"
@@ -220,7 +220,7 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
           </div>
         </div>
 
-        <div className="mt-6">
+        <div className="mt-7">
           <FieldLabel
             label="Alcance activo en el estudio"
             required
@@ -237,50 +237,52 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
                   type="button"
                   onClick={() => handleToggleScope(card.id)}
                   aria-pressed={isActive}
-                  className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-all ${
+                  className={`flex flex-col justify-between rounded-[4px] border p-4 text-left transition-all ${
                     isActive
-                      ? "border-indigo-500/70 bg-[#1c2230] ring-1 ring-indigo-500/30"
-                      : "border-[#232a3a] bg-[#0b0d12] opacity-80 hover:border-[#334155] hover:opacity-100"
+                      ? "liquid-glass-subtle border-white/35 bg-white/[0.10] text-white"
+                      : "border-white/[0.08] bg-white/[0.015] opacity-75 hover:border-white/[0.18] hover:opacity-100"
                   }`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2.5">
                         <div
-                          className={`flex h-8 w-8 items-center justify-center rounded-lg border ${
+                          className={`flex h-7 w-7 items-center justify-center rounded-[4px] border ${
                             isActive
-                              ? "border-indigo-500/40 bg-indigo-500/15 text-indigo-300"
-                              : "border-[#232a3a] bg-[#131720] text-slate-400"
+                              ? "border-white/25 bg-white/[0.10] text-white"
+                              : "border-white/[0.08] bg-white/[0.03] text-zinc-400"
                           }`}
                         >
-                          <Icon className="h-4 w-4" aria-hidden="true" />
+                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                         </div>
-                        <span className="text-sm font-semibold text-slate-100">
+                        <span className="text-sm font-semibold text-zinc-100">
                           {card.title}
                         </span>
                       </div>
 
                       <div
-                        className={`flex h-5 w-5 items-center justify-center rounded-md border ${
+                        className={`flex h-5 w-5 items-center justify-center rounded-[3px] border ${
                           isActive
-                            ? "border-indigo-400 bg-indigo-500 text-white"
-                            : "border-[#334155] bg-[#131720] text-transparent"
+                            ? "border-white/40 bg-white text-zinc-950"
+                            : "border-white/[0.14] bg-transparent text-transparent"
                         }`}
                       >
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        <Check className="h-3 w-3" aria-hidden="true" />
                       </div>
                     </div>
 
-                    <p className="mt-3 text-xs leading-relaxed text-slate-400">
+                    <p className="mt-3 text-xs leading-relaxed text-zinc-400">
                       {card.unlocks}
                     </p>
                   </div>
 
-                  <div className="mt-3 border-t border-[#232a3a]/70 pt-2.5 text-[11px] font-medium">
+                  <div className="mt-3 border-t border-white/[0.08] pt-2.5 font-mono text-[10px] uppercase tracking-[0.06em]">
                     {isActive ? (
-                      <span className="text-indigo-300">Activo en el estudio</span>
+                      <span className="text-zinc-200">Activo en el estudio</span>
                     ) : (
-                      <span className="text-slate-500">Inactivo — clic para activar</span>
+                      <span className="text-zinc-500">
+                        Inactivo — clic para activar
+                      </span>
                     )}
                   </div>
                 </button>
@@ -291,10 +293,10 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
           {scopeWarning ? (
             <div
               role="alert"
-              className="mt-3 flex items-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200"
+              className="mt-3 flex items-center gap-2 rounded-[4px] border border-amber-400/30 bg-amber-400/[0.08] px-3.5 py-2.5 text-xs text-amber-200"
             >
               <AlertCircle
-                className="h-4 w-4 shrink-0 text-amber-400"
+                className="h-4 w-4 shrink-0 text-amber-300"
                 aria-hidden="true"
               />
               <span>{scopeWarning}</span>
@@ -394,7 +396,7 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
         </div>
 
         {/* Accessibility Target Selector */}
-        <div className="mt-6 border-t border-[#232a3a]/80 pt-5">
+        <div className="mt-7 border-t border-white/[0.08] pt-6">
           <FieldLabel
             label="Objetivo de Accesibilidad (WCAG 2.1)"
             hint="Este estándar se usa para evaluar en vivo los pares de color en el módulo Identidad y Arte."
@@ -411,31 +413,31 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
                     updateBrief({ accessibilityTarget: option.value })
                   }
                   aria-pressed={isSelected}
-                  className={`flex items-start gap-3 rounded-xl border p-4 text-left transition-all ${
+                  className={`flex items-start gap-3 rounded-[4px] border p-4 text-left transition-all ${
                     isSelected
-                      ? "border-indigo-500/70 bg-indigo-500/10 ring-1 ring-indigo-500/30"
-                      : "border-[#232a3a] bg-[#0b0d12] hover:border-[#334155]"
+                      ? "liquid-glass-subtle border-white/35 bg-white/[0.10] text-white"
+                      : "border-white/[0.08] bg-white/[0.015] hover:border-white/[0.18]"
                   }`}
                 >
                   <div
-                    className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
+                    className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] border ${
                       isSelected
-                        ? "border-indigo-400/50 bg-indigo-500/20 text-indigo-300"
-                        : "border-[#232a3a] bg-[#131720] text-slate-400"
+                        ? "border-white/25 bg-white/[0.10] text-white"
+                        : "border-white/[0.08] bg-white/[0.03] text-zinc-400"
                     }`}
                   >
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-semibold text-slate-100">
+                      <span className="text-sm font-semibold text-zinc-100">
                         {option.title}
                       </span>
-                      <span className="rounded-full border border-[#232a3a] bg-[#131720] px-2 py-0.5 font-mono text-[11px] tabular-nums text-indigo-300">
+                      <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] tabular-nums text-zinc-200">
                         {option.ratio}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
                       {option.description}
                     </p>
                   </div>
@@ -451,20 +453,20 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
         title="Roles de Usuario"
         description="Define los perfiles que interactúan con el producto y sus responsabilidades principales."
         badge={
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#232a3a] bg-[#1c2230] px-2.5 py-0.5 font-mono text-xs tabular-nums text-slate-300">
-            <Users className="h-3 w-3 text-indigo-400" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 font-mono text-xs tabular-nums text-zinc-300">
+            <Users className="h-3 w-3 text-zinc-400" aria-hidden="true" />
             {project.brief.roles.length}
           </span>
         }
       >
-        <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-indigo-500/25 bg-indigo-500/10 px-3.5 py-3 text-xs leading-relaxed text-indigo-200">
+        <div className="mb-6 flex items-start gap-2.5 border-l-2 border-white/25 bg-white/[0.02] px-3.5 py-2.5 text-xs leading-relaxed text-zinc-300">
           <Info
-            className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400"
+            className="mt-0.5 h-4 w-4 shrink-0 text-zinc-400"
             aria-hidden="true"
           />
           <span>
             Los roles definidos aquí alimentan directamente el módulo{" "}
-            <strong className="font-semibold text-indigo-100">
+            <strong className="font-semibold text-zinc-100">
               Flujos y Pantallas
             </strong>{" "}
             para organizar recorridos, estados y pantallas clave por perfil (por
@@ -472,27 +474,24 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
           </span>
         </div>
 
-        {/* Existing Roles List */}
+        {/* Existing Roles List — open editorial rows */}
         {project.brief.roles.length === 0 ? (
-          <div className="mb-5 rounded-xl border border-dashed border-[#232a3a] bg-[#0b0d12] px-4 py-6 text-center text-xs text-slate-400">
+          <div className="mb-6 rounded-[4px] border border-dashed border-white/[0.10] px-4 py-6 text-center text-xs text-zinc-400">
             Aún no hay roles definidos. Agrega al menos un perfil para estructurar
             los flujos del producto.
           </div>
         ) : (
-          <div className="mb-5 space-y-3">
+          <div className="mb-6 divide-y divide-white/[0.08] border-y border-white/[0.08]">
             {project.brief.roles.map((role, index) => (
-              <div
-                key={role.id}
-                className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4"
-              >
+              <div key={role.id} className="py-4">
                 <div className="mb-3 flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
                     Rol #{index + 1}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleRemoveRole(role.id)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-transparent px-2 py-1 text-xs text-slate-400 transition-colors hover:border-rose-500/30 hover:bg-rose-500/10 hover:text-rose-300"
+                    className="inline-flex items-center gap-1 rounded-[4px] border border-transparent px-2 py-1 text-xs text-zinc-400 transition-colors hover:border-rose-400/30 hover:bg-rose-400/10 hover:text-rose-300"
                     aria-label={`Eliminar rol ${role.name || index + 1}`}
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -539,9 +538,9 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
           </div>
         )}
 
-        {/* Add New Role Box */}
-        <div className="rounded-xl border border-[#232a3a] bg-[#10141d] p-4">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-300">
+        {/* Add New Role — open editorial form row */}
+        <div className="pt-1">
+          <h3 className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-zinc-400">
             Agregar nuevo rol
           </h3>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -585,7 +584,7 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
                 <button
                   type="button"
                   onClick={handleAddRole}
-                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-indigo-500 px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
+                  className="liquid-glass-btn-primary inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-4 py-2.5 text-xs font-semibold"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
                   Agregar rol
@@ -597,7 +596,7 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
           {roleError ? (
             <p
               role="alert"
-              className="mt-2.5 flex items-center gap-1.5 text-xs text-rose-300"
+              className="mt-2.5 flex items-center gap-1.5 text-xs text-rose-400"
             >
               <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{roleError}</span>

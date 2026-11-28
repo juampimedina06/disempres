@@ -1,10 +1,4 @@
-import {
-  Pause,
-  Play,
-  RotateCcw,
-  Sparkles,
-  Type,
-} from "lucide-react";
+import { Pause, Play, RotateCcw, Sparkles, Type } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   FieldLabel,
@@ -78,7 +72,7 @@ function FontPickerField({
     : "__custom__";
 
   return (
-    <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4">
+    <div className="border-b border-white/[0.08] pb-5 lg:border-b-0 lg:pb-0">
       <FieldLabel htmlFor={`${id}-select`} label={label} hint={hint} />
 
       <div className="space-y-2.5">
@@ -104,7 +98,7 @@ function FontPickerField({
         <div>
           <label
             htmlFor={`${id}-custom`}
-            className="mb-1 block text-[11px] font-medium text-slate-400"
+            className="mb-1 block text-[11px] font-medium text-zinc-400"
           >
             Nombre exacto de fuente (editable)
           </label>
@@ -198,19 +192,19 @@ export function TypographyPanel({
   );
 
   return (
-    <div className="space-y-6">
+    <div>
       {/* Section 1: Font Families */}
       <SectionCard
         title="Familias Tipográficas (Google Fonts)"
         description="Elige tipografías curadas o escribe cualquier familia de Google Fonts para cargarla en vivo en el estudio."
         badge={
-          <span className="inline-flex items-center gap-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-[11px] font-medium text-indigo-300">
-            <Type className="h-3 w-3" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
+            <Type className="h-3 w-3 text-zinc-400" aria-hidden="true" />
             Carga en vivo
           </span>
         }
       >
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           <FontPickerField
             id="font-heading"
             label="Titulares (Heading)"
@@ -248,17 +242,17 @@ export function TypographyPanel({
         title="Parámetros de Escala y Lectura"
         description="Calibra tamaño base, proporción modular, peso de titulares, interlineado y comportamiento numérico."
       >
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {/* Base Size */}
-          <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4">
-            <div className="mb-2 flex items-center justify-between">
+          <div className="min-w-0">
+            <div className="mb-2 flex items-center justify-between gap-2">
               <label
                 htmlFor="type-base-size"
-                className="text-xs font-medium text-slate-200"
+                className="whitespace-nowrap text-xs font-medium text-zinc-200"
               >
                 Tamaño base
               </label>
-              <span className="font-mono text-xs tabular-nums text-indigo-300">
+              <span className="font-mono text-xs tabular-nums text-zinc-100">
                 {typography.baseSizePx}px
               </span>
             </div>
@@ -272,9 +266,9 @@ export function TypographyPanel({
               onChange={(event) =>
                 onUpdateTypography({ baseSizePx: Number(event.target.value) })
               }
-              className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[#1c2230] accent-indigo-500"
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-[2px] bg-white/[0.12] accent-white"
             />
-            <div className="mt-2 flex justify-between text-[11px] text-slate-500">
+            <div className="mt-2 flex justify-between text-[11px] text-zinc-500">
               <span>12px</span>
               <span>16px estándar</span>
               <span>22px</span>
@@ -282,7 +276,7 @@ export function TypographyPanel({
           </div>
 
           {/* Scale Ratio */}
-          <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4">
+          <div className="min-w-0">
             <FieldLabel
               htmlFor="type-scale-ratio"
               label="Ratio de escala"
@@ -294,6 +288,7 @@ export function TypographyPanel({
               onChange={(event) =>
                 onUpdateTypography({ scaleRatio: Number(event.target.value) })
               }
+              className="whitespace-nowrap py-2 text-xs"
             >
               {SCALE_RATIO_OPTIONS.map((option) => (
                 <option key={option.value} value={String(option.value)}>
@@ -309,7 +304,7 @@ export function TypographyPanel({
           </div>
 
           {/* Heading Weight */}
-          <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4">
+          <div className="min-w-0">
             <FieldLabel
               htmlFor="type-heading-weight"
               label="Peso de titulares"
@@ -323,6 +318,7 @@ export function TypographyPanel({
                   headingWeight: Number(event.target.value),
                 })
               }
+              className="whitespace-nowrap py-2 text-xs"
             >
               {HEADING_WEIGHT_OPTIONS.map((option) => (
                 <option key={option.value} value={String(option.value)}>
@@ -333,15 +329,15 @@ export function TypographyPanel({
           </div>
 
           {/* Body Line Height */}
-          <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4">
-            <div className="mb-2 flex items-center justify-between">
+          <div className="min-w-0">
+            <div className="mb-2 flex items-center justify-between gap-2">
               <label
                 htmlFor="type-line-height"
-                className="text-xs font-medium text-slate-200"
+                className="whitespace-nowrap text-xs font-medium text-zinc-200"
               >
                 Interlineado de cuerpo
               </label>
-              <span className="font-mono text-xs tabular-nums text-indigo-300">
+              <span className="font-mono text-xs tabular-nums text-zinc-100">
                 {typography.bodyLineHeight.toFixed(2)}
               </span>
             </div>
@@ -357,9 +353,9 @@ export function TypographyPanel({
                   bodyLineHeight: Number(event.target.value),
                 })
               }
-              className="h-2 w-full cursor-pointer appearance-none rounded-full bg-[#1c2230] accent-indigo-500"
+              className="h-1.5 w-full cursor-pointer appearance-none rounded-[2px] bg-white/[0.12] accent-white"
             />
-            <div className="mt-2 flex justify-between text-[11px] text-slate-500">
+            <div className="mt-2 flex justify-between text-[11px] text-zinc-500">
               <span>1.30 compacto</span>
               <span>1.55</span>
               <span>1.85 amplio</span>
@@ -367,14 +363,14 @@ export function TypographyPanel({
           </div>
         </div>
 
-        {/* Tabular Nums Toggle + Notes */}
-        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="flex items-center justify-between gap-4 rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4 lg:col-span-5">
+        {/* Tabular Nums Toggle + Notes — open editorial row */}
+        <div className="mt-6 grid grid-cols-1 gap-6 border-t border-white/[0.08] pt-6 lg:grid-cols-12">
+          <div className="flex items-start justify-between gap-4 lg:col-span-5">
             <div>
-              <p className="text-xs font-semibold text-slate-100">
+              <p className="text-xs font-semibold text-zinc-100">
                 Números Tabulares (<code>tabular-nums</code>)
               </p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-400">
+              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
                 Alinea cifras de mismo ancho para evitar saltos horizontales en
                 precios, tablas y temporizadores en vivo.
               </p>
@@ -390,15 +386,15 @@ export function TypographyPanel({
                   useTabularNums: !typography.useTabularNums,
                 })
               }
-              className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border transition-colors ${
+              className={`relative mt-0.5 inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-[4px] border transition-colors ${
                 typography.useTabularNums
-                  ? "border-indigo-400 bg-indigo-500"
-                  : "border-[#334155] bg-[#1c2230]"
+                  ? "border-white/40 bg-white/[0.20]"
+                  : "border-white/[0.14] bg-white/[0.04]"
               }`}
             >
               <span
-                className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
-                  typography.useTabularNums ? "translate-x-6" : "translate-x-1"
+                className={`inline-block h-4 w-4 transform rounded-[2px] bg-white shadow transition-transform ${
+                  typography.useTabularNums ? "translate-x-5" : "translate-x-1"
                 }`}
               />
             </button>
@@ -424,34 +420,31 @@ export function TypographyPanel({
       </SectionCard>
 
       {/* Section 3: Live Type Scale Specimen + Tabular Numbers Live Ticker */}
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
-        {/* Live Type Scale Specimen */}
+      <div className="grid grid-cols-1 gap-8 xl:grid-cols-12">
+        {/* Live Type Scale Specimen (Liquid Glass Subtle Stage) */}
         <SectionCard
           title="Espécimen de Escala Tipográfica"
           description="Renderizado en tiempo real con tus familias, pesos, interlineado y proporción modular."
-          className="xl:col-span-7"
+          className="border-b-0 xl:col-span-7"
         >
-          <div className="space-y-4">
+          <div className="liquid-glass-subtle divide-y divide-white/[0.08] rounded-[6px] px-5 py-1">
             {scaleSteps.map((step) => (
-              <div
-                key={step.id}
-                className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4"
-              >
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 border-b border-[#232a3a]/70 pb-2">
-                  <span className="text-xs font-semibold text-indigo-300">
+              <div key={step.id} className="py-4">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-zinc-200">
                     {step.label}
                   </span>
-                  <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums text-slate-400">
+                  <div className="flex items-center gap-2 font-mono text-[11px] tabular-nums text-zinc-400">
                     <span>--text-{step.token}</span>
-                    <span className="text-slate-600">·</span>
-                    <span className="text-slate-200">{step.px}px</span>
-                    <span className="text-slate-600">·</span>
+                    <span className="text-zinc-600">·</span>
+                    <span className="text-zinc-200">{step.px}px</span>
+                    <span className="text-zinc-600">·</span>
                     <span>{step.rem}rem</span>
                   </div>
                 </div>
 
                 <p
-                  className="break-words text-slate-100"
+                  className="break-words text-zinc-100"
                   style={{
                     fontFamily: step.isHeading
                       ? headingFontStack
@@ -472,17 +465,18 @@ export function TypographyPanel({
             ))}
 
             {/* Mono Specimen */}
-            <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4">
-              <div className="mb-2 flex items-center justify-between border-b border-[#232a3a]/70 pb-2">
-                <span className="text-xs font-semibold text-sky-300">
-                  Muestra Monoespaciada ({typography.monoFont || "JetBrains Mono"})
+            <div className="py-4">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-zinc-200">
+                  Muestra Monoespaciada (
+                  {typography.monoFont || "JetBrains Mono"})
                 </span>
-                <span className="font-mono text-[11px] text-slate-400">
+                <span className="font-mono text-[11px] text-zinc-400">
                   --font-mono
                 </span>
               </div>
               <p
-                className="text-sm text-slate-200"
+                className="text-sm text-zinc-200"
                 style={{ fontFamily: monoFontStack }}
               >
                 ORD-8492 · 04:12 ETA · #C8A45D · 14.850,00 ARS
@@ -491,17 +485,17 @@ export function TypographyPanel({
           </div>
         </SectionCard>
 
-        {/* Interactive Tabular Numbers Live Ticker */}
+        {/* Interactive Tabular Numbers Live Ticker (Liquid Glass Stage) */}
         <SectionCard
           title="Demo en Vivo: Cifras Tabulares"
           description="Observa cómo cambian de posición los dígitos al alternar tabular-nums mientras cambian precios y temporizador."
-          className="xl:col-span-5"
+          className="border-b-0 xl:col-span-5"
           badge={
             <span
-              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+              className={`inline-flex items-center gap-1 rounded-[3px] border px-2 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap ${
                 typography.useTabularNums
-                  ? "border-emerald-500/35 bg-emerald-500/15 text-emerald-300"
-                  : "border-amber-500/35 bg-amber-500/15 text-amber-300"
+                  ? "border-emerald-400/35 bg-emerald-400/10 text-emerald-300"
+                  : "border-amber-300/35 bg-amber-300/10 text-amber-300"
               }`}
             >
               <Sparkles className="h-3 w-3" aria-hidden="true" />
@@ -513,7 +507,7 @@ export function TypographyPanel({
               <button
                 type="button"
                 onClick={() => setIsTickerRunning((prev) => !prev)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[#232a3a] bg-[#0b0d12] px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-indigo-500/40"
+                className="liquid-glass-btn inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-1.5 text-xs font-medium"
               >
                 {isTickerRunning ? (
                   <>
@@ -531,18 +525,18 @@ export function TypographyPanel({
                 type="button"
                 onClick={() => setTickCount(0)}
                 aria-label="Reiniciar contador"
-                className="inline-flex items-center justify-center rounded-lg border border-[#232a3a] bg-[#0b0d12] p-1.5 text-slate-400 transition-colors hover:text-slate-100"
+                className="liquid-glass-btn inline-flex items-center justify-center p-1.5 text-zinc-300"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           }
         >
-          <div className="space-y-4">
+          <div className="liquid-glass divide-y divide-white/[0.08] rounded-[6px] px-4 py-1">
             {/* Quick Interactive Toggle inside the preview */}
-            <div className="flex items-center justify-between rounded-xl border border-[#232a3a] bg-[#0b0d12] px-3.5 py-2.5">
-              <span className="text-xs text-slate-300">
-                Modo de cifras aplicado ahora:
+            <div className="flex flex-wrap items-center justify-between gap-2 py-3.5">
+              <span className="text-xs text-zinc-300">
+                Modo de cifras aplicado:
               </span>
               <button
                 type="button"
@@ -551,7 +545,7 @@ export function TypographyPanel({
                     useTabularNums: !typography.useTabularNums,
                   })
                 }
-                className="rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-2.5 py-1 font-mono text-[11px] font-semibold text-indigo-200 transition-colors hover:bg-indigo-500/25"
+                className="liquid-glass-btn shrink-0 whitespace-nowrap px-2.5 py-1 font-mono text-[11px] font-semibold text-zinc-100"
               >
                 {typography.useTabularNums
                   ? "tabular-nums (ON)"
@@ -559,17 +553,17 @@ export function TypographyPanel({
               </button>
             </div>
 
-            {/* Price Ticker Card */}
-            <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4">
-              <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-slate-400">
+            {/* Price Ticker Row */}
+            <div className="py-4">
+              <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-zinc-400">
                 <span>Tarifa / Saldo dinámico</span>
                 <span>Fuente: {typography.bodyFont || "Inter"}</span>
               </div>
 
-              <div className="mt-3 flex items-baseline justify-between gap-2 border-l-2 border-indigo-500 pl-3">
-                <span className="text-xs text-slate-400">Importe total</span>
+              <div className="mt-3 flex items-baseline justify-between gap-2 border-l-2 border-white/40 pl-3">
+                <span className="text-xs text-zinc-400">Importe total</span>
                 <span
-                  className="text-3xl font-bold tracking-tight text-slate-100"
+                  className="text-3xl font-bold tracking-tight text-zinc-100"
                   style={{
                     fontFamily: bodyFontStack,
                     fontVariantNumeric: typography.useTabularNums
@@ -582,26 +576,26 @@ export function TypographyPanel({
               </div>
             </div>
 
-            {/* Live ETA Countdown Card */}
-            <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4">
-              <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-slate-400">
+            {/* Live ETA Countdown Row */}
+            <div className="py-4">
+              <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-zinc-400">
                 <span>Temporizador / ETA en vivo</span>
                 <span>1 seg / tick</span>
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-2 border-l-2 border-emerald-400 pl-3">
                 <div>
-                  <p className="text-xs font-medium text-slate-200">
+                  <p className="text-xs font-medium text-zinc-200">
                     Llegada estimada
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-zinc-400">
                     {typography.useTabularNums
                       ? "Ancho fijo: los dígitos no vibran."
                       : "Ancho variable: el texto se desplaza."}
                   </p>
                 </div>
                 <span
-                  className="rounded-lg border border-[#232a3a] bg-[#131720] px-3 py-1.5 text-2xl font-semibold text-emerald-300"
+                  className="rounded-[4px] border border-white/[0.12] bg-white/[0.04] px-3 py-1.5 text-2xl font-semibold text-emerald-400"
                   style={{
                     fontFamily: bodyFontStack,
                     fontVariantNumeric: typography.useTabularNums
@@ -615,17 +609,17 @@ export function TypographyPanel({
             </div>
 
             {/* Direct Side-by-Side Micro Comparison */}
-            <div className="rounded-xl border border-[#232a3a] bg-[#10141d] p-3.5 text-xs">
-              <p className="mb-2 font-medium text-slate-300">
+            <div className="py-4 text-xs">
+              <p className="mb-2.5 font-medium text-zinc-300">
                 Comparación rápida de alineación vertical:
               </p>
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-lg border border-[#232a3a] bg-[#0b0d12] p-2.5">
-                  <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                <div className="rounded-[4px] border border-white/[0.08] bg-white/[0.02] p-2.5">
+                  <span className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-400">
                     Con tabular-nums
                   </span>
                   <div
-                    className="space-y-0.5 text-right text-sm text-slate-100"
+                    className="space-y-0.5 text-right text-sm text-zinc-100"
                     style={{
                       fontFamily: bodyFontStack,
                       fontVariantNumeric: "tabular-nums",
@@ -635,12 +629,12 @@ export function TypographyPanel({
                     <div>88.888,88</div>
                   </div>
                 </div>
-                <div className="rounded-lg border border-[#232a3a] bg-[#0b0d12] p-2.5">
-                  <span className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                <div className="rounded-[4px] border border-white/[0.08] bg-white/[0.02] p-2.5">
+                  <span className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-300">
                     Sin tabular-nums
                   </span>
                   <div
-                    className="space-y-0.5 text-right text-sm text-slate-100"
+                    className="space-y-0.5 text-right text-sm text-zinc-100"
                     style={{
                       fontFamily: bodyFontStack,
                       fontVariantNumeric: "proportional-nums",

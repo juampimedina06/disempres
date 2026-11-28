@@ -91,9 +91,7 @@ export function LogoIdentityPanel({
       : logo.isotypeLabel || getInitials(projectName);
   const initials = getInitials(projectName);
 
-  const renderMarkArtwork = (
-    variant: "light" | "dark" | "mono",
-  ) => {
+  const renderMarkArtwork = (variant: "light" | "dark" | "mono") => {
     const isMonoDarkInk = monoInvert === "dark-ink";
     const filterStyle =
       variant === "mono"
@@ -128,7 +126,7 @@ export function LogoIdentityPanel({
     ) : (
       <div className="flex items-center gap-2.5 select-none">
         <div
-          className="flex h-10 w-10 items-center justify-center rounded-xl border font-bold tracking-tight"
+          className="flex h-10 w-10 items-center justify-center rounded-[4px] border font-bold tracking-tight"
           style={{
             borderColor: accentColor,
             color: accentColor,
@@ -157,16 +155,27 @@ export function LogoIdentityPanel({
       </div>
     );
 
+    const isLightBackdrop =
+      variant === "light" || (variant === "mono" && isMonoDarkInk);
+
     return (
       <div
         className={`relative inline-flex items-center justify-center transition-all ${
           showClearSpaceGuide
-            ? "border border-dashed border-indigo-400/50 p-4"
+            ? isLightBackdrop
+              ? "border border-dashed border-zinc-900/40 p-4"
+              : "border border-dashed border-white/45 p-4"
             : "p-2"
         }`}
       >
         {showClearSpaceGuide ? (
-          <span className="pointer-events-none absolute -top-2.5 right-1 rounded bg-indigo-500/80 px-1.5 py-0.2 font-mono text-[9px] text-white">
+          <span
+            className={`pointer-events-none absolute -top-2.5 right-1 rounded-[2px] px-1.5 py-0.5 font-mono text-[9px] font-semibold ${
+              isLightBackdrop
+                ? "bg-zinc-900 text-white"
+                : "bg-white text-zinc-950"
+            }`}
+          >
             x
           </span>
         ) : null}
@@ -176,14 +185,14 @@ export function LogoIdentityPanel({
   };
 
   return (
-    <div className="space-y-6">
+    <div>
       {/* Section 1: Labels & Asset Uploaders */}
       <SectionCard
         title="Activos de Logotipo e Isotipo"
         description="Sube archivos SVG o PNG para previsualizarlos sobre fondos reales y documentar las etiquetas oficiales."
         badge={
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#232a3a] bg-[#1c2230] px-2.5 py-0.5 text-[11px] font-medium text-slate-300">
-            <ImageIcon className="h-3 w-3 text-indigo-400" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1 rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-2 py-0.5 font-mono text-[11px] text-zinc-300">
+            <ImageIcon className="h-3 w-3 text-zinc-400" aria-hidden="true" />
             SVG / PNG local
           </span>
         }
@@ -191,7 +200,7 @@ export function LogoIdentityPanel({
         {uploadError ? (
           <div
             role="alert"
-            className="mb-4 flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-200"
+            className="mb-5 flex items-center gap-2 rounded-[4px] border border-rose-400/35 bg-rose-400/10 px-3.5 py-2.5 text-xs text-rose-200"
           >
             <AlertCircle
               className="h-4 w-4 shrink-0 text-rose-400"
@@ -201,18 +210,18 @@ export function LogoIdentityPanel({
           </div>
         ) : null}
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-          {/* Primary Logo Card */}
-          <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-slate-100">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          {/* Primary Logo Column */}
+          <div>
+            <div className="mb-3 flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
+              <h3 className="text-sm font-semibold text-zinc-100">
                 Logotipo Principal
               </h3>
               {logo.primaryDataUrl ? (
                 <button
                   type="button"
                   onClick={() => onUpdateLogo({ primaryDataUrl: "" })}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#232a3a] px-2 py-1 text-[11px] text-slate-400 transition-colors hover:border-rose-500/35 hover:bg-rose-500/10 hover:text-rose-300"
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-white/[0.10] px-2 py-1 text-[11px] text-zinc-400 transition-colors hover:border-rose-400/35 hover:bg-rose-400/10 hover:text-rose-300"
                 >
                   <Trash2 className="h-3 w-3" aria-hidden="true" />
                   Quitar archivo
@@ -256,7 +265,7 @@ export function LogoIdentityPanel({
                 event.preventDefault();
                 handleFileSelection("primary", event.dataTransfer.files?.[0]);
               }}
-              className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#334155] bg-[#131720]/70 px-4 py-5 text-center transition-colors hover:border-indigo-400/60 hover:bg-[#131720]"
+              className="flex w-full flex-col items-center justify-center gap-2 rounded-[4px] border border-dashed border-white/[0.16] bg-white/[0.02] px-4 py-5 text-center transition-colors hover:border-white/35 hover:bg-white/[0.04]"
             >
               {logo.primaryDataUrl ? (
                 <img
@@ -265,34 +274,34 @@ export function LogoIdentityPanel({
                   className="max-h-14 max-w-[200px] object-contain"
                 />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#232a3a] bg-[#1c2230] text-indigo-400">
+                <div className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/[0.12] bg-white/[0.04] text-zinc-300">
                   <Upload className="h-4 w-4" aria-hidden="true" />
                 </div>
               )}
               <div>
-                <p className="text-xs font-medium text-slate-200">
+                <p className="text-xs font-medium text-zinc-200">
                   {logo.primaryDataUrl
                     ? "Reemplazar archivo de logotipo"
                     : "Subir logotipo principal (SVG o PNG)"}
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-400">
+                <p className="mt-0.5 text-[11px] text-zinc-400">
                   Haz clic o arrastra un archivo · Máximo 1.5 MB
                 </p>
               </div>
             </button>
           </div>
 
-          {/* Isotype / Monogram Card */}
-          <div className="rounded-xl border border-[#232a3a] bg-[#0b0d12] p-4">
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-slate-100">
+          {/* Isotype / Monogram Column */}
+          <div>
+            <div className="mb-3 flex items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5">
+              <h3 className="text-sm font-semibold text-zinc-100">
                 Isotipo / Monograma
               </h3>
               {logo.isotypeDataUrl ? (
                 <button
                   type="button"
                   onClick={() => onUpdateLogo({ isotypeDataUrl: "" })}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#232a3a] px-2 py-1 text-[11px] text-slate-400 transition-colors hover:border-rose-500/35 hover:bg-rose-500/10 hover:text-rose-300"
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-white/[0.10] px-2 py-1 text-[11px] text-zinc-400 transition-colors hover:border-rose-400/35 hover:bg-rose-400/10 hover:text-rose-300"
                 >
                   <Trash2 className="h-3 w-3" aria-hidden="true" />
                   Quitar archivo
@@ -336,7 +345,7 @@ export function LogoIdentityPanel({
                 event.preventDefault();
                 handleFileSelection("isotype", event.dataTransfer.files?.[0]);
               }}
-              className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#334155] bg-[#131720]/70 px-4 py-5 text-center transition-colors hover:border-indigo-400/60 hover:bg-[#131720]"
+              className="flex w-full flex-col items-center justify-center gap-2 rounded-[4px] border border-dashed border-white/[0.16] bg-white/[0.02] px-4 py-5 text-center transition-colors hover:border-white/35 hover:bg-white/[0.04]"
             >
               {logo.isotypeDataUrl ? (
                 <img
@@ -345,17 +354,17 @@ export function LogoIdentityPanel({
                   className="max-h-14 max-w-[140px] object-contain"
                 />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#232a3a] bg-[#1c2230] text-indigo-400">
+                <div className="flex h-9 w-9 items-center justify-center rounded-[4px] border border-white/[0.12] bg-white/[0.04] text-zinc-300">
                   <Upload className="h-4 w-4" aria-hidden="true" />
                 </div>
               )}
               <div>
-                <p className="text-xs font-medium text-slate-200">
+                <p className="text-xs font-medium text-zinc-200">
                   {logo.isotypeDataUrl
                     ? "Reemplazar archivo de isotipo"
                     : "Subir isotipo o monograma (SVG o PNG)"}
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-400">
+                <p className="mt-0.5 text-[11px] text-zinc-400">
                   Haz clic o arrastra un archivo · Máximo 1.5 MB
                 </p>
               </div>
@@ -370,14 +379,14 @@ export function LogoIdentityPanel({
         description="Verifica la lectura de la marca sobre fondo claro, fondo oscuro y versión monocromática."
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex rounded-xl border border-[#232a3a] bg-[#0b0d12] p-0.5">
+            <div className="liquid-glass-subtle inline-flex rounded-[4px] p-0.5">
               <button
                 type="button"
                 onClick={() => setActivePreviewMark("primary")}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-[3px] px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                   activePreviewMark === "primary"
-                    ? "bg-indigo-500 text-white"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-white/[0.14] text-white"
+                    : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
                 Logotipo
@@ -385,10 +394,10 @@ export function LogoIdentityPanel({
               <button
                 type="button"
                 onClick={() => setActivePreviewMark("isotype")}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-[3px] px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                   activePreviewMark === "isotype"
-                    ? "bg-indigo-500 text-white"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-white/[0.14] text-white"
+                    : "text-zinc-400 hover:text-zinc-200"
                 }`}
               >
                 Isotipo
@@ -399,10 +408,10 @@ export function LogoIdentityPanel({
               type="button"
               onClick={() => setShowClearSpaceGuide((prev) => !prev)}
               aria-pressed={showClearSpaceGuide}
-              className={`inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-[4px] border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                 showClearSpaceGuide
-                  ? "border-indigo-500/50 bg-indigo-500/15 text-indigo-200"
-                  : "border-[#232a3a] bg-[#0b0d12] text-slate-400 hover:text-slate-200"
+                  ? "border-white/35 bg-white/[0.10] text-white"
+                  : "border-white/[0.10] bg-white/[0.02] text-zinc-400 hover:text-zinc-200"
               }`}
             >
               <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -413,43 +422,43 @@ export function LogoIdentityPanel({
       >
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {/* Light Backdrop */}
-          <div className="overflow-hidden rounded-xl border border-[#232a3a]">
+          <div className="liquid-glass-subtle overflow-hidden rounded-[6px]">
             <div
               className="flex min-h-[168px] items-center justify-center p-6"
               style={{ backgroundColor: colors.light.background }}
             >
               {renderMarkArtwork("light")}
             </div>
-            <div className="flex items-center justify-between border-t border-[#232a3a] bg-[#0b0d12] px-3.5 py-2.5">
-              <span className="text-xs font-medium text-slate-200">
+            <div className="flex items-center justify-between border-t border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5">
+              <span className="text-xs font-medium text-zinc-200">
                 Fondo claro
               </span>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-zinc-400">
                 {colors.light.background}
               </span>
             </div>
           </div>
 
           {/* Dark Backdrop */}
-          <div className="overflow-hidden rounded-xl border border-[#232a3a]">
+          <div className="liquid-glass-subtle overflow-hidden rounded-[6px]">
             <div
               className="flex min-h-[168px] items-center justify-center p-6"
               style={{ backgroundColor: colors.dark.background }}
             >
               {renderMarkArtwork("dark")}
             </div>
-            <div className="flex items-center justify-between border-t border-[#232a3a] bg-[#0b0d12] px-3.5 py-2.5">
-              <span className="text-xs font-medium text-slate-200">
+            <div className="flex items-center justify-between border-t border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5">
+              <span className="text-xs font-medium text-zinc-200">
                 Fondo oscuro
               </span>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[11px] text-zinc-400">
                 {colors.dark.background}
               </span>
             </div>
           </div>
 
           {/* Monochrome Preview */}
-          <div className="overflow-hidden rounded-xl border border-[#232a3a]">
+          <div className="liquid-glass-subtle overflow-hidden rounded-[6px]">
             <div
               className="flex min-h-[168px] items-center justify-center p-6 transition-colors"
               style={{
@@ -459,8 +468,8 @@ export function LogoIdentityPanel({
             >
               {renderMarkArtwork("mono")}
             </div>
-            <div className="flex items-center justify-between border-t border-[#232a3a] bg-[#0b0d12] px-3.5 py-2">
-              <span className="text-xs font-medium text-slate-200">
+            <div className="flex items-center justify-between border-t border-white/[0.08] bg-white/[0.02] px-3.5 py-2">
+              <span className="text-xs font-medium text-zinc-200">
                 Versión monocromática
               </span>
               <button
@@ -470,7 +479,7 @@ export function LogoIdentityPanel({
                     prev === "dark-ink" ? "light-ink" : "dark-ink",
                   )
                 }
-                className="rounded-md border border-[#232a3a] bg-[#131720] px-2 py-0.5 text-[11px] text-slate-300 transition-colors hover:border-indigo-500/40 hover:text-white"
+                className="liquid-glass-btn whitespace-nowrap px-2 py-0.5 text-[11px]"
               >
                 {monoInvert === "dark-ink" ? "Tinta negra" : "Tinta blanca"}
               </button>
@@ -484,7 +493,7 @@ export function LogoIdentityPanel({
         title="Reglas de Uso y Construcción"
         description="Especifica márgenes de seguridad, escala mínima legible, tratamiento monocromático y usos prohibidos."
       >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           <div className="md:col-span-2">
             <FieldLabel
               htmlFor="logo-clear-space"
@@ -522,8 +531,11 @@ export function LogoIdentityPanel({
                   })
                 }
               />
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[#232a3a] bg-[#0b0d12] px-3 py-2.5 font-mono text-xs tabular-nums text-slate-300">
-                <Maximize2 className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-[4px] border border-white/[0.10] bg-white/[0.03] px-3 py-2.5 font-mono text-xs tabular-nums text-zinc-300">
+                <Maximize2
+                  className="h-3.5 w-3.5 text-zinc-400"
+                  aria-hidden="true"
+                />
                 {logo.minSizePx}px
               </span>
             </div>

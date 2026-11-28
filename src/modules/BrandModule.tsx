@@ -8,10 +8,7 @@ import {
   Type,
 } from "lucide-react";
 import { useState } from "react";
-import type {
-  BrandIdentity,
-  DesignProject,
-} from "../types/design.ts";
+import type { BrandIdentity, DesignProject } from "../types/design.ts";
 import { isValidHex } from "../utils/contrast.ts";
 import { ColorWcagPanel } from "./brand/ColorWcagPanel.tsx";
 import { IconographyPanel } from "./brand/IconographyPanel.tsx";
@@ -145,9 +142,9 @@ export function BrandModule({ project, onUpdate }: BrandModuleProps) {
   return (
     <div className="space-y-6">
       {!hasBrandScope ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-amber-200">
+        <div className="flex items-start gap-2.5 rounded-[4px] border border-amber-400/30 bg-amber-400/[0.08] px-4 py-3 text-xs leading-relaxed text-amber-200">
           <Info
-            className="mt-0.5 h-4 w-4 shrink-0 text-amber-400"
+            className="mt-0.5 h-4 w-4 shrink-0 text-amber-300"
             aria-hidden="true"
           />
           <span>
@@ -158,12 +155,12 @@ export function BrandModule({ project, onUpdate }: BrandModuleProps) {
         </div>
       ) : null}
 
-      {/* Studio Sub-Navigation */}
-      <div className="rounded-2xl border border-[#232a3a] bg-[#131720] p-2 shadow-lg shadow-black/20">
+      {/* Floating Liquid Glass Studio Sub-Navigation */}
+      <div className="liquid-glass rounded-[6px] p-1.5">
         <nav
           role="tablist"
           aria-label="Secciones de Identidad y Dirección de Arte"
-          className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6"
+          className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-6"
         >
           {BRAND_TABS.map((tab, index) => {
             const Icon = tab.icon;
@@ -179,17 +176,17 @@ export function BrandModule({ project, onUpdate }: BrandModuleProps) {
                 aria-selected={isSelected}
                 aria-controls={`brand-panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`group relative flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition-all ${
+                className={`group relative flex items-center gap-2 rounded-[4px] border px-2.5 py-2 text-left transition-all ${
                   isSelected
-                    ? "border-indigo-500/60 bg-indigo-500/15 text-slate-100 shadow-sm"
-                    : "border-transparent bg-[#0b0d12]/50 text-slate-400 hover:border-[#232a3a] hover:bg-[#0b0d12] hover:text-slate-200"
+                    ? "border-white/35 bg-white/[0.10] text-white"
+                    : "border-transparent bg-transparent text-zinc-400 hover:border-white/[0.10] hover:bg-white/[0.04] hover:text-zinc-200"
                 }`}
               >
                 <div
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border transition-colors ${
                     isSelected
-                      ? "border-indigo-400/40 bg-indigo-500/20 text-indigo-300"
-                      : "border-[#232a3a] bg-[#131720] text-slate-400 group-hover:text-slate-200"
+                      ? "border-white/25 bg-white/[0.10] text-white"
+                      : "border-white/[0.08] bg-white/[0.03] text-zinc-400 group-hover:text-zinc-200"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -197,12 +194,12 @@ export function BrandModule({ project, onUpdate }: BrandModuleProps) {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="font-mono text-[10px] text-slate-500">
+                    <span className="font-mono text-[10px] text-zinc-500">
                       0{index + 1}
                     </span>
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
-                        isComplete ? "bg-emerald-400" : "bg-slate-600"
+                        isComplete ? "bg-emerald-400" : "bg-zinc-600"
                       }`}
                       title={
                         isComplete
@@ -211,7 +208,7 @@ export function BrandModule({ project, onUpdate }: BrandModuleProps) {
                       }
                     />
                   </div>
-                  <span className="block truncate text-xs font-semibold">
+                  <span className="block truncate text-xs font-medium">
                     {tab.shortLabel}
                   </span>
                 </div>
