@@ -2,18 +2,35 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-studio-canvas: #06080b;
-  --color-studio-surface: #0c0f15;
-  --color-studio-elevated: #141821;
-  --color-studio-border: rgba(255, 255, 255, 0.1);
+  /* Figma UI3 Light Tokens */
+  --color-figma-canvas: #f5f5f5;
+  --color-figma-panel: #ffffff;
+  --color-figma-surface: #f5f5f5;
+  --color-figma-hover: #ebebeb;
+  --color-figma-border: #e5e5e5;
+  --color-figma-border-strong: #d4d4d4;
+  --color-figma-blue: #0d99ff;
+  --color-figma-blue-hover: #007be5;
+  --color-figma-blue-soft: #e5f4ff;
+  --color-figma-purple: #9747ff;
+  --color-figma-purple-soft: #f5ecff;
+  --color-figma-green: #14ae5c;
+  --color-figma-text: #1e1e1e;
+  --color-figma-text-secondary: #666666;
+  --color-figma-text-muted: #8c8c8c;
+
+  --color-studio-canvas: #f5f5f5;
+  --color-studio-surface: #ffffff;
+  --color-studio-elevated: #fafafa;
+  --color-studio-border: #e5e5e5;
 }
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html {
@@ -32,7 +49,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 
   code,
@@ -42,122 +59,106 @@
   }
 
   select option {
-    background-color: #0c0f15;
-    color: #f4f4f5;
+    background-color: #ffffff;
+    color: #1e1e1e;
   }
 
   ::selection {
-    background-color: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
+    background-color: rgba(13, 153, 255, 0.22);
+    color: #0b2540;
   }
 }
 
-/* Force deep obsidian canvas over root utility class */
+/* Figma Light Canvas (#F5F5F5) */
 html,
 body {
-  background-color: #06080b;
-  color: #f4f4f5;
+  background-color: #f5f5f5;
+  color: #1e1e1e;
 }
 
 @layer components {
-  /* Fixed ambient atmospheric luminescence behind translucent glass surfaces */
+  /* Signature Figma Light infinite canvas dot grid */
   .studio-ambient-field {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-color: #06080b;
-    background-image:
-      radial-gradient(ellipse 72% 52% at 14% -8%, rgba(215, 228, 248, 0.085) 0%, transparent 68%),
-      radial-gradient(ellipse 58% 46% at 86% 12%, rgba(148, 202, 224, 0.065) 0%, transparent 65%),
-      radial-gradient(ellipse 68% 42% at 50% 106%, rgba(198, 214, 234, 0.045) 0%, transparent 62%);
+    background-color: #f5f5f5;
+    background-image: radial-gradient(
+      rgba(0, 0, 0, 0.085) 1px,
+      transparent 1px
+    );
+    background-size: 20px 20px;
   }
 
+  /* Figma Light Panel Surface (#FFFFFF) */
   .liquid-glass {
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.025) 100%);
-    backdrop-filter: blur(26px) saturate(165%);
-    -webkit-backdrop-filter: blur(26px) saturate(165%);
-    border: 1px solid rgba(255, 255, 255, 0.11);
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 16px 40px rgba(0, 0, 0, 0.42);
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 4px 12px rgba(0, 0, 0, 0.03);
   }
 
+  /* Figma Light Secondary / Nested Surface */
   .liquid-glass-subtle {
-    background: linear-gradient(165deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
-    backdrop-filter: blur(18px) saturate(145%);
-    -webkit-backdrop-filter: blur(18px) saturate(145%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    background-color: #fafafa;
+    border: 1px solid #e5e5e5;
+    box-shadow: none;
   }
 
+  /* Figma Light Secondary Button */
   .liquid-glass-btn {
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.03) 100%);
-    color: #e4e4e7;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
-      0 1px 2px rgba(0, 0, 0, 0.28);
-    backdrop-filter: blur(12px) saturate(140%);
-    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border-radius: 6px;
+    border: 1px solid #dcdcdc;
+    background-color: #ffffff;
+    color: #1e1e1e;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.03);
     transition:
-      background 150ms ease,
-      border-color 150ms ease,
-      color 150ms ease,
-      box-shadow 150ms ease;
+      background-color 120ms ease,
+      border-color 120ms ease,
+      color 120ms ease;
   }
 
   .liquid-glass-btn:hover:not(:disabled) {
-    border-color: rgba(255, 255, 255, 0.22);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%);
-    color: #ffffff;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      0 2px 8px rgba(0, 0, 0, 0.32);
+    border-color: #c7c7c7;
+    background-color: #f5f5f5;
+    color: #000000;
   }
 
   .liquid-glass-btn:focus-visible {
     outline: none;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 0 0 2px rgba(255, 255, 255, 0.24);
+    border-color: #0d99ff;
+    box-shadow: 0 0 0 2px rgba(13, 153, 255, 0.25);
   }
 
   .liquid-glass-btn:disabled {
-    opacity: 0.4;
+    opacity: 0.42;
     cursor: not-allowed;
   }
 
+  /* Figma Primary Blue Button (#0D99FF) */
   .liquid-glass-btn-primary {
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.3),
-      0 2px 10px rgba(0, 0, 0, 0.32);
-    backdrop-filter: blur(14px) saturate(150%);
-    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border-radius: 6px;
+    border: 1px solid #0d99ff;
+    background-color: #0d99ff;
+    color: #ffffff !important;
+    box-shadow: 0 1px 2px rgba(13, 153, 255, 0.28);
     transition:
-      background-color 150ms ease,
-      border-color 150ms ease,
-      box-shadow 150ms ease;
+      background-color 120ms ease,
+      border-color 120ms ease,
+      box-shadow 120ms ease;
   }
 
   .liquid-glass-btn-primary:hover:not(:disabled) {
-    border-color: rgba(255, 255, 255, 0.36);
-    background: rgba(255, 255, 255, 0.2);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.4),
-      0 4px 14px rgba(0, 0, 0, 0.36);
+    border-color: #007be5;
+    background-color: #007be5;
+    color: #ffffff !important;
   }
 
   .liquid-glass-btn-primary:focus-visible {
     outline: none;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.34),
-      0 0 0 2px rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 0 3px rgba(13, 153, 255, 0.3);
   }
 
   .liquid-glass-btn-primary:disabled {
@@ -166,29 +167,84 @@ body {
   }
 }
 
-/* Minimal architectural scrollbars */
+/*
+ * Figma Light compatibility layer:
+ * Automatically harmonizes legacy dark-theme utility classes inside sub-modules
+ * to crisp Figma Light contrast, while leaving `.live-brand-preview` and
+ * `.preserve-colors` completely untouched.
+ */
+.figma-light-root :where(.text-zinc-50, .text-zinc-100, .text-zinc-200):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  color: #1e1e1e;
+}
+
+.figma-light-root :where(.text-zinc-300):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  color: #3d3d3d;
+}
+
+.figma-light-root :where(.text-zinc-400):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  color: #666666;
+}
+
+.figma-light-root :where(.text-zinc-500, .text-zinc-600):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  color: #808080;
+}
+
+.figma-light-root :where(.text-sky-100, .text-sky-200, .text-sky-300):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  color: #007be5;
+}
+
+.figma-light-root :where(.text-emerald-100, .text-emerald-200, .text-emerald-300):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  color: #0f8a47;
+}
+
+.figma-light-root :where(.text-amber-100, .text-amber-200, .text-amber-300):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  color: #b45309;
+}
+
+.figma-light-root :where(.text-rose-200, .text-rose-300):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  color: #dc2626;
+}
+
+.figma-light-root :where([class*="border-white/"]):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  border-color: #e5e5e5;
+}
+
+.figma-light-root :where([class*="bg-white/"]):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  background-color: #f5f5f5;
+}
+
+.figma-light-root :where([class*="bg-black/"], [class*="bg-[#0"]):not(.live-brand-preview *):not(.preserve-colors):not(.preserve-colors *) {
+  background-color: #f5f5f5;
+}
+
+.figma-light-root .liquid-glass-btn-primary,
+.figma-light-root .liquid-glass-btn-primary * {
+  color: #ffffff;
+}
+
+/* Figma Light crisp scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.14) #06080b;
+  scrollbar-color: #cccccc #f5f5f5;
 }
 
 *::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 *::-webkit-scrollbar-track {
-  background: #06080b;
+  background: #f5f5f5;
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.14);
-  border-radius: 2px;
-  border: 1px solid transparent;
+  background-color: #cccccc;
+  border-radius: 999px;
+  border: 1px solid #f5f5f5;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.26);
+  background-color: #b0b0b0;
 }
 
 /* Print styles for clean Design Bible export */
@@ -216,8 +272,6 @@ body {
 
   .liquid-glass,
   .liquid-glass-subtle {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
     background: #ffffff !important;
     box-shadow: none !important;
   }
@@ -234,10 +288,3 @@ body {
     page-break-inside: avoid;
   }
 }
-
-/* Calm hairline polish: soft frames on the shared glass surfaces */
-.liquid-glass-subtle { border-color: rgba(255, 255, 255, 0.10); }
-.liquid-glass { border-color: rgba(255, 255, 255, 0.12); }
-input:not([type='range']):not([type='color']), textarea, select { border-color: rgba(255, 255, 255, 0.12); }
-input:not([type='range']):not([type='color']):hover, textarea:hover, select:hover { border-color: rgba(255, 255, 255, 0.20); }
-

@@ -8,7 +8,21 @@ import {
   Type,
 } from "lucide-react";
 import { useState } from "react";
+import { AiAssistBar } from "../components/ui/AiAssistBar.tsx";
+import {
+  DesignConceptHelp,
+  type DesignConceptId,
+} from "../components/ui/DesignConceptHelp.tsx";
 import type { BrandIdentity, DesignProject } from "../types/design.ts";
+import {
+  mergeColorsFromAi,
+  parseColorsAiResponse,
+  parseIconographyAiResponse,
+  parseLogoAiResponse,
+  parsePersonalityAiResponse,
+  parseSurfacesAiResponse,
+  parseTypographyAiResponse,
+} from "../utils/aiPromptHelper.ts";
 import { isValidHex } from "../utils/contrast.ts";
 import { ColorWcagPanel } from "./brand/ColorWcagPanel.tsx";
 import { IconographyPanel } from "./brand/IconographyPanel.tsx";
@@ -176,17 +190,17 @@ export function BrandModule({ project, onUpdate }: BrandModuleProps) {
                 aria-selected={isSelected}
                 aria-controls={`brand-panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`group relative flex items-center gap-2 rounded-[4px] border px-2.5 py-2 text-left transition-all ${
+                className={`group relative flex items-center gap-2 rounded-[6px] border px-2.5 py-2 text-left transition-colors ${
                   isSelected
-                    ? "border-white/35 bg-white/[0.10] text-white"
-                    : "border-transparent bg-transparent text-zinc-400 hover:border-white/[0.10] hover:bg-white/[0.04] hover:text-zinc-200"
+                    ? "border-[#BFE3FF] bg-[#E5F4FF] text-[#005BB5]"
+                    : "border-transparent bg-transparent text-[#555555] hover:bg-[#F5F5F5] hover:text-[#1E1E1E]"
                 }`}
               >
                 <div
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] border transition-colors ${
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[5px] border transition-colors ${
                     isSelected
-                      ? "border-white/25 bg-white/[0.10] text-white"
-                      : "border-white/[0.08] bg-white/[0.03] text-zinc-400 group-hover:text-zinc-200"
+                      ? "border-[#BFE3FF] bg-white text-[#0D99FF]"
+                      : "border-[#E5E5E5] bg-[#F5F5F5] text-[#757575] group-hover:text-[#1E1E1E]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -225,58 +239,167 @@ export function BrandModule({ project, onUpdate }: BrandModuleProps) {
         aria-labelledby={`brand-tab-${activeTab}`}
       >
         {activeTab === "personality" ? (
-          <PersonalityMicrocopyPanel
-            projectName={project.name}
-            brand={brand}
-            onUpdatePersonality={(patch) =>
-              updateBrandSection("personality", patch)
-            }
-            onUpdateMicrocopy={(patch) =>
-              updateBrandSection("microcopy", patch)
-            }
-          />
+          <>
+            <AiAssistBar
+              project={project}
+              section="personality"
+              sectionLabel="Personalidad y Microcopy"
+              parseResponse={parsePersonalityAiResponse}
+              onApply={(payload) => {
+                onUpdate((prev) => ({
+                  ...prev,
+                  brand: {
+                    ...prev.brand,
+                    personality: payload.personality
+                      ? { ...prev.brand.personality, ...payload.personality }
+                      : prev.brand.personality,
+                    microcopy: payload.microcopy
+                      ? { ...prev.brand.microcopy, ...payload.microcopy }
+                      : prev.brand.microcopy,
+                  },
+                }));
+              }}
+            />
+            <PersonalityMicrocopyPanel
+              projectName={project.name}
+              brand={brand}
+              onUpdatePersonality={(patch) =>
+                updateBrandSection("personality", patch)
+              }
+              onUpdateMicrocopy={(patch) =>
+                updateBrandSection("microcopy", patch)
+              }
+            />
+          </>
         ) : null}
 
         {activeTab === "logo" ? (
-          <LogoIdentityPanel
-            projectName={project.name}
-            brand={brand}
-            onUpdateLogo={(patch) => updateBrandSection("logo", patch)}
-          />
+          <>
+            <div className="mb-3 flex justify-end">
+              <DesignConceptHelp
+                concept={"logo-clearspace" satisfies DesignConceptId}
+                label="¿Qué es Logotipo, Isotipo y Área de respeto?"
+              />
+            </div>
+            <AiAssistBar
+              project={project}
+              section="logo"
+              sectionLabel="Logotipo e Isotipo"
+              parseResponse={parseLogoAiResponse}
+              onApply={(patch) => updateBrandSection("logo", patch)}
+            />
+            <LogoIdentityPanel
+              projectName={project.name}
+              brand={brand}
+              onUpdateLogo={(patch) => updateBrandSection("logo", patch)}
+            />
+          </>
         ) : null}
 
         {activeTab === "colors" ? (
-          <ColorWcagPanel
-            projectName={project.name}
-            accessibilityTarget={project.brief.accessibilityTarget}
-            brand={brand}
-            onUpdateColors={(patch) => updateBrandSection("colors", patch)}
-          />
+          <>
+            <div className="mb-3 flex flex-wrap justify-end gap-2">
+              <DesignConceptHelp
+                concept={"color-tokens" satisfies DesignConceptId}
+                label="¿Para qué sirve cada color?"
+              />
+              <DesignConceptHelp
+                concept={"wcag" satisfies DesignConceptId}
+                label="¿Qué es contraste WCAG?"
+              />
+            </div>
+            <AiAssistBar
+              project={project}
+              section="colors"
+              sectionLabel="Paleta de Color y WCAG"
+              parseResponse={parseColorsAiResponse}
+              onApply={(payload) => {
+                onUpdate((prev) => ({
+                  ...prev,
+                  brand: {
+                    ...prev.brand,
+                    colors: mergeColorsFromAi(prev.brand.colors, payload),
+                  },
+                }));
+              }}
+            />
+            <ColorWcagPanel
+              projectName={project.name}
+              accessibilityTarget={project.brief.accessibilityTarget}
+              brand={brand}
+              onUpdateColors={(patch) => updateBrandSection("colors", patch)}
+            />
+          </>
         ) : null}
 
         {activeTab === "typography" ? (
-          <TypographyPanel
-            brand={brand}
-            onUpdateTypography={(patch) =>
-              updateBrandSection("typography", patch)
-            }
-          />
+          <>
+            <div className="mb-3 flex justify-end">
+              <DesignConceptHelp
+                concept={"type-scale" satisfies DesignConceptId}
+                label="¿Qué es escala modular y tabular-nums?"
+              />
+            </div>
+            <AiAssistBar
+              project={project}
+              section="typography"
+              sectionLabel="Tipografía y Escala"
+              parseResponse={parseTypographyAiResponse}
+              onApply={(patch) => updateBrandSection("typography", patch)}
+            />
+            <TypographyPanel
+              brand={brand}
+              onUpdateTypography={(patch) =>
+                updateBrandSection("typography", patch)
+              }
+            />
+          </>
         ) : null}
 
         {activeTab === "surfaces" ? (
-          <SurfacesPanel
-            brand={brand}
-            onUpdateSurfaces={(patch) => updateBrandSection("surfaces", patch)}
-          />
+          <>
+            <div className="mb-3 flex justify-end">
+              <DesignConceptHelp
+                concept={"surfaces-elevation" satisfies DesignConceptId}
+                label="Ver ejemplos de radios, elevación y glass"
+              />
+            </div>
+            <AiAssistBar
+              project={project}
+              section="surfaces"
+              sectionLabel="Geometría y Superficies"
+              parseResponse={parseSurfacesAiResponse}
+              onApply={(patch) => updateBrandSection("surfaces", patch)}
+            />
+            <SurfacesPanel
+              brand={brand}
+              onUpdateSurfaces={(patch) => updateBrandSection("surfaces", patch)}
+            />
+          </>
         ) : null}
 
         {activeTab === "iconography" ? (
-          <IconographyPanel
-            brand={brand}
-            onUpdateIconography={(patch) =>
-              updateBrandSection("iconography", patch)
-            }
-          />
+          <>
+            <div className="mb-3 flex justify-end">
+              <DesignConceptHelp
+                concept={"icon-styles" satisfies DesignConceptId}
+                label="Ver ejemplos de íconos vs. ilustraciones"
+              />
+            </div>
+            <AiAssistBar
+              project={project}
+              section="iconography"
+              sectionLabel="Iconografía y Estilo Visual"
+              parseResponse={parseIconographyAiResponse}
+              onApply={(patch) => updateBrandSection("iconography", patch)}
+            />
+            <IconographyPanel
+              brand={brand}
+              onUpdateIconography={(patch) =>
+                updateBrandSection("iconography", patch)
+              }
+            />
+          </>
         ) : null}
       </div>
     </div>

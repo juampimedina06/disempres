@@ -152,8 +152,8 @@ export function App() {
   };
 
   return (
-    <div className="relative flex min-h-screen text-zinc-100 print:block print:bg-white print:text-slate-900">
-      {/* Fixed ambient atmospheric light field behind translucent glass surfaces */}
+    <div className="figma-light-root relative flex min-h-screen text-[#1E1E1E] print:block print:bg-white print:text-slate-900">
+      {/* Figma Light infinite dot-grid canvas */}
       <div className="studio-ambient-field no-print print:hidden" aria-hidden="true" />
 
       <Sidebar
@@ -170,36 +170,36 @@ export function App() {
       />
 
       <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-        {/* Sticky Liquid Glass Top Header */}
-        <header className="no-print print:hidden liquid-glass sticky top-0 z-30 rounded-none border-0 border-b border-white/[0.10]">
-          <div className="flex w-full items-center justify-between gap-4 px-4 py-3.5 sm:px-8 xl:px-10">
+        {/* Figma Light Top Toolbar */}
+        <header className="no-print print:hidden sticky top-0 z-30 border-b border-[#E5E5E5] bg-white">
+          <div className="flex w-full items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setIsMobileSidebarOpen(true)}
-                className="liquid-glass-btn inline-flex h-9 w-9 shrink-0 items-center justify-center lg:hidden"
+                className="liquid-glass-btn inline-flex h-8 w-8 shrink-0 items-center justify-center lg:hidden"
                 aria-label="Abrir menú lateral"
               >
                 <Menu className="h-4 w-4" aria-hidden="true" />
               </button>
 
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="truncate text-base font-semibold tracking-tight text-zinc-100 sm:text-lg">
-                    {currentMeta.title}
-                  </h1>
-                  <span className="hidden text-zinc-600 sm:inline">/</span>
-                  <span className="hidden truncate font-mono text-xs font-medium text-zinc-400 sm:inline">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="hidden truncate text-xs font-medium text-[#757575] sm:inline">
                     {activeProject.name}
                   </span>
+                  <span className="hidden text-[#CCCCCC] sm:inline">/</span>
+                  <h1 className="truncate text-[13px] font-semibold tracking-tight text-[#1E1E1E] sm:text-sm">
+                    {currentMeta.title}
+                  </h1>
                 </div>
-                <p className="hidden truncate text-xs text-zinc-400 sm:block">
+                <p className="hidden truncate text-[11px] text-[#757575] sm:block">
                   {currentMeta.subtitle}
                 </p>
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2.5">
+            <div className="flex shrink-0 items-center gap-2">
               <div className="hidden items-center gap-1.5 md:flex">
                 {activeProject.scopes.map((scope) => (
                   <ScopeBadge key={scope} scope={scope} size="sm" />
@@ -210,7 +210,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => handleNavigateModule("bible")}
-                  className="liquid-glass-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
+                  className="liquid-glass-btn-primary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold"
                 >
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Design Bible</span>
@@ -220,8 +220,8 @@ export function App() {
           </div>
         </header>
 
-        {/* Main Workspace */}
-        <main className="w-full flex-1 px-4 py-6 sm:px-8 sm:py-10 xl:px-10 print:max-w-none print:px-0 print:py-0">
+        {/* Main Workspace (Figma Light Canvas) */}
+        <main className="w-full flex-1 px-4 py-5 sm:px-6 sm:py-7 xl:px-8 print:max-w-none print:px-0 print:py-0">
           {renderActiveModule()}
 
           {/* Workflow Stepper Footer Navigation */}

@@ -15,6 +15,8 @@ import {
   Vibrate,
 } from "lucide-react";
 import { useState } from "react";
+import { AiAssistBar } from "../components/ui/AiAssistBar.tsx";
+import { DesignConceptHelp } from "../components/ui/DesignConceptHelp.tsx";
 import {
   FieldLabel,
   ScopeBadge,
@@ -22,6 +24,11 @@ import {
   StudioInput,
   StudioTextarea,
 } from "../components/ui/StudioPrimitives.tsx";
+import {
+  parseMobileSpecAiResponse,
+  parseUxPatternsAiResponse,
+  parseWebSpecAiResponse,
+} from "../utils/aiPromptHelper.ts";
 import type {
   DesignProject,
   MobilePlatformSpec,
@@ -209,6 +216,27 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
           </span>
         }
       >
+        <AiAssistBar
+          project={project}
+          section="uxPatterns"
+          sectionLabel="Patrones UX Compartidos"
+          parseResponse={parseUxPatternsAiResponse}
+          onApply={(patch) =>
+            onUpdate((prev) => ({
+              ...prev,
+              uxPatterns: {
+                ...prev.uxPatterns,
+                ...patch,
+              },
+            }))
+          }
+        />
+        <div className="mb-4">
+          <DesignConceptHelp
+            concept="ux-overlays"
+            label="¿Modal, Bottom Sheet o Skeleton? Ver ejemplo"
+          />
+        </div>
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
           {UX_PATTERN_FIELDS.map((field) => {
             const Icon = field.icon;
@@ -308,7 +336,15 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
           }
         >
           {isWebExpanded ? (
-            <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
+            <>
+              <AiAssistBar
+                project={project}
+                section="platformWeb"
+                sectionLabel="Especificaciones Web"
+                parseResponse={parseWebSpecAiResponse}
+                onApply={(patch) => updateWebSpec(patch)}
+              />
+              <div className="grid grid-cols-1 gap-x-8 gap-y-6 md:grid-cols-2">
               <div>
                 <FieldLabel
                   htmlFor="web-breakpoints"
@@ -377,6 +413,7 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
                 />
               </div>
             </div>
+            </>
           ) : (
             <div className="flex items-center gap-2.5 rounded-[4px] border border-dashed border-white/[0.12] bg-white/[0.02] px-4 py-3 text-xs text-zinc-400">
               <Globe
@@ -437,6 +474,17 @@ export function UxPatternsModule({ project, onUpdate }: UxPatternsModuleProps) {
         >
           {isMobileExpanded ? (
             <div className="space-y-6">
+              <AiAssistBar
+                project={project}
+                section="platformMobile"
+                sectionLabel="Especificaciones Móviles"
+                parseResponse={parseMobileSpecAiResponse}
+                onApply={(patch) => updateMobileSpec(patch)}
+              />
+              <DesignConceptHelp
+                concept="mobile-thumb-zone"
+                label="¿Zona del pulgar y Safe Areas? Ver ejemplo visual"
+              />
               {/* Touch Target Ruler + Numeric Input */}
               <div className="border-b border-white/[0.08] pb-6">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">

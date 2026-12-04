@@ -1,5 +1,15 @@
-import { Pause, Play, RotateCcw, Sparkles, Type } from "lucide-react";
-import { useEffect, useState } from "react";
+import {
+  Check,
+  ChevronDown,
+  Pause,
+  Play,
+  RotateCcw,
+  Search,
+  Sparkles,
+  Type,
+  X,
+} from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   FieldLabel,
   SectionCard,
@@ -62,54 +72,210 @@ function FontPickerField({
   placeholder,
   onChange,
 }: FontPickerFieldProps) {
-  const isCurated = options.some(
-    (opt) => opt.name.toLowerCase() === value.trim().toLowerCase(),
-  );
-  const selectValue = isCurated
-    ? options.find(
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isOpen]);
+
+  const matchedCatalogOption = useMemo(
+    () =>
+      options.find(
         (opt) => opt.name.toLowerCase() === value.trim().toLowerCase(),
-      )?.name ?? "__custom__"
-    : "__custom__";
+      ),
+    [options, value],
+  );
+
+  const filteredOptions = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) {
+      return options;
+    }
+    return options.filter(
+      (opt) =>
+        opt.name.toLowerCase().includes(query) ||
+        opt.category.toLowerCase().includes(query),
+    );
+  }, [options, searchQuery]);
+
+  const trimmedQuery = searchQuery.trim();
+  const hasExactMatch = options.some(
+    (opt) => opt.name.toLowerCase() === trimmedQuery.toLowerCase(),
+  );
+
+  const handleSelectFont = (fontName: string) => {
+    onChange(fontName);
+    setSearchQuery("");
+    setIsOpen(false);
+  };
 
   return (
-    <div className="border-b border-white/[0.08] pb-5 lg:border-b-0 lg:pb-0">
-      <FieldLabel htmlFor={`${id}-select`} label={label} hint={hint} />
+    <div
+      ref={containerRef}
+      className="relative border-b border-white/[0.08] pb-5 lg:border-b-0 lg:pb-0"
+    >
+      <FieldLabel htmlFor={`${id}-search`} label={label} hint={hint} />
 
-      <div className="space-y-2.5">
-        <StudioSelect
-          id={`${id}-select`}
-          value={selectValue}
-          onChange={(event) => {
-            if (event.target.value !== "__custom__") {
-              onChange(event.target.value);
-            }
-          }}
-        >
-          {options.map((opt) => (
-            <option key={opt.name} value={opt.name}>
-              {opt.name} — {opt.category}
-            </option>
-          ))}
-          <option value="__custom__">
-            Personalizada (Google Fonts / sistema)
-          </option>
-        </StudioSelect>
-
-        <div>
-          <label
-            htmlFor={`${id}-custom`}
-            className="mb-1 block text-[11px] font-medium text-zinc-400"
-          >
-            Nombre exacto de fuente (editable)
-          </label>
-          <StudioInput
-            id={`${id}-custom`}
-            type="text"
-            value={value}
-            onChange={(event) => onChange(event.target.value)}
-            placeholder={placeholder}
-            className="py-2 text-xs"
+      <div className="space-y-2">
+        {/* Searchable Combobox Trigger & Input */}
+        <div className="relative">
+          <Search
+            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500"
+            aria-hidden="true"
           />
+          <StudioInput
+            id={`${id}-search`}
+            type="text"
+            value={isOpen ? searchQuery : value}
+            onFocus={() => {
+              setSearchQuery("");
+              setIsOpen(true);
+            }}
+            onChange={(event) => {
+              setSearchQuery(event.target.value);
+              if (!isOpen) {
+                setIsOpen(true);
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && trimmedQuery) {
+                event.preventDefault();
+                if (filteredOptions.length === 1 && hasExactMatch && filteredOptions[0]) {
+                  handleSelectFont(filteredOptions[0].name);
+                } else {
+                  handleSelectFont(trimmedQuery);
+                }
+              } else if (event.key === "Escape") {
+                setIsOpen(false);
+                setSearchQuery("");
+              }
+            }}
+            placeholder={isOpen ? "Buscar o escribir nombre manual..." : placeholder}
+            className="pl-9 pr-14 text-xs"
+            autoComplete="off"
+          />
+          <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
+            {isOpen && searchQuery ? (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Limpiar búsqueda"
+                className="rounded p-1 text-zinc-400 hover:bg-white/[0.08] hover:text-zinc-200"
+              >
+                <X className="h-3 w-3" aria-hidden="true" />
+              </button>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen((prev) => !prev);
+                setSearchQuery("");
+              }}
+              aria-label="Abrir lista de tipografías"
+              className="rounded p-1 text-zinc-400 hover:bg-white/[0.08] hover:text-zinc-200"
+            >
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform ${isOpen ? "rotate-180" : ""}`}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
+
+          {isOpen ? (
+            <div className="absolute left-0 right-0 top-[calc(100%+4px)] z-30 max-h-64 overflow-y-auto rounded-[8px] border border-[#E0E0E0] bg-white p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.12)]">
+              {trimmedQuery && !hasExactMatch ? (
+                <button
+                  type="button"
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                    handleSelectFont(trimmedQuery);
+                  }}
+                  className="mb-1 flex w-full items-center justify-between gap-2 rounded-[4px] border border-sky-400/35 bg-sky-400/12 px-2.5 py-2 text-left text-xs text-sky-200 transition-colors hover:bg-sky-400/20"
+                >
+                  <span className="truncate font-medium">
+                    Usar tipografía manual: &ldquo;{trimmedQuery}&rdquo;
+                  </span>
+                  <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-sky-300">
+                    Enter
+                  </span>
+                </button>
+              ) : null}
+
+              {filteredOptions.length === 0 ? (
+                <p className="px-2.5 py-3 text-center text-xs text-zinc-400">
+                  No está en el catálogo. Presiona Enter o haz clic arriba para
+                  usarla manualmente.
+                </p>
+              ) : (
+                <div className="space-y-0.5">
+                  {filteredOptions.map((opt) => {
+                    const isSelected =
+                      opt.name.toLowerCase() === value.trim().toLowerCase();
+                    return (
+                      <button
+                        key={opt.name}
+                        type="button"
+                        onMouseDown={(event) => {
+                          event.preventDefault();
+                          handleSelectFont(opt.name);
+                        }}
+                        className={`flex w-full items-center justify-between gap-2 rounded-[4px] px-2.5 py-1.5 text-left text-xs transition-colors ${
+                          isSelected
+                            ? "bg-white/[0.12] font-medium text-white"
+                            : "text-zinc-300 hover:bg-white/[0.06] hover:text-white"
+                        }`}
+                      >
+                        <span className="flex min-w-0 items-center gap-1.5 truncate">
+                          {isSelected ? (
+                            <Check
+                              className="h-3 w-3 shrink-0 text-emerald-400"
+                              aria-hidden="true"
+                            />
+                          ) : null}
+                          <span className="truncate">{opt.name}</span>
+                        </span>
+                        <span className="shrink-0 font-mono text-[10px] text-zinc-500">
+                          {opt.category}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Status Indicator: Catalog vs Manual */}
+        <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+          {matchedCatalogOption ? (
+            <span className="inline-flex items-center gap-1 rounded-[3px] border border-white/[0.10] bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">
+              Catálogo · {matchedCatalogOption.category}
+            </span>
+          ) : value.trim() ? (
+            <span className="inline-flex items-center gap-1 rounded-[3px] border border-sky-400/30 bg-sky-400/10 px-1.5 py-0.5 font-mono text-[10px] text-sky-200">
+              Manual · Se exporta tal cual en el documento final
+            </span>
+          ) : (
+            <span className="text-zinc-500">Sin definir</span>
+          )}
+          <span className="font-mono text-[10px] text-zinc-500">
+            {options.length} sugeridas + manual
+          </span>
         </div>
       </div>
     </div>

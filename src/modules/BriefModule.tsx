@@ -27,6 +27,12 @@ import {
   StudioInput,
   StudioTextarea,
 } from "../components/ui/StudioPrimitives.tsx";
+import { AiAssistBar } from "../components/ui/AiAssistBar.tsx";
+import { DesignConceptHelp } from "../components/ui/DesignConceptHelp.tsx";
+import {
+  mergeBriefFromAi,
+  parseBriefAiResponse,
+} from "../utils/aiPromptHelper.ts";
 
 export interface BriefModuleProps {
   project: DesignProject;
@@ -309,7 +315,25 @@ export function BriefModule({ project, onUpdateProject }: BriefModuleProps) {
       <SectionCard
         title="Visión y Estrategia"
         description="Documenta el fundamento estratégico que orienta las decisiones visuales, de contenido y de experiencia."
+        action={
+          <DesignConceptHelp
+            concept="wcag"
+            label="¿Qué es contraste WCAG?"
+          />
+        }
       >
+        <AiAssistBar
+          project={project}
+          section="brief"
+          sectionLabel="Brief, Estrategia y Roles"
+          parseResponse={parseBriefAiResponse}
+          onApply={(payload) => {
+            onUpdateProject((prev) => ({
+              ...prev,
+              brief: mergeBriefFromAi(prev.brief, payload, createEntityId),
+            }));
+          }}
+        />
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="md:col-span-2">
             <FieldLabel

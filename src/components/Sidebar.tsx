@@ -109,31 +109,31 @@ export function Sidebar({
   };
 
   const sidebarContent = (
-    <div className="liquid-glass flex h-full flex-col rounded-none border-0 border-r border-white/[0.10]">
-      {/* Brand Header */}
-      <div className="flex items-center justify-between border-b border-white/[0.08] px-4 py-4">
+    <div className="flex h-full flex-col border-r border-[#E5E5E5] bg-white">
+      {/* Brand Header (Figma Light File Panel Top) */}
+      <div className="flex items-center justify-between border-b border-[#EFEFEF] px-3.5 py-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-white/[0.12] bg-white/[0.05] text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
-            <Compass className="h-4 w-4" aria-hidden="true" />
+          <div className="preserve-colors flex h-7 w-7 items-center justify-center rounded-[7px] bg-[#1E1E1E] text-white shadow-xs">
+            <Compass className="h-4 w-4 text-[#0D99FF]" aria-hidden="true" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold tracking-tight text-zinc-100">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[13px] font-semibold tracking-tight text-[#1E1E1E]">
                 Design Studio
               </span>
-              <span className="rounded-[3px] border border-white/[0.10] bg-white/[0.04] px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.08em] text-zinc-400">
-                Local-First
+              <span className="rounded-[4px] border border-[#E5E5E5] bg-[#F5F5F5] px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.06em] text-[#666666]">
+                Figma
               </span>
             </div>
-            <p className="text-[11px] text-zinc-400">
-              Definición de Diseño
+            <p className="text-[11px] text-[#757575]">
+              Sistema de Diseño
             </p>
           </div>
         </div>
         <button
           type="button"
           onClick={onCloseMobile}
-          className="rounded-[4px] p-1.5 text-zinc-400 transition-colors hover:bg-white/[0.08] hover:text-zinc-100 lg:hidden"
+          className="rounded-[5px] p-1.5 text-[#666666] transition-colors hover:bg-[#F5F5F5] hover:text-[#1E1E1E] lg:hidden"
           aria-label="Cerrar menú lateral"
         >
           <X className="h-4 w-4" aria-hidden="true" />
@@ -141,12 +141,12 @@ export function Sidebar({
       </div>
 
       {/* Project Switcher & Quick Actions */}
-      <div className="border-b border-white/[0.08] px-4 py-4">
+      <div className="border-b border-[#EFEFEF] px-3.5 py-3.5">
         <label
           htmlFor="sidebar-project-select"
-          className="mb-1.5 block font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-zinc-400"
+          className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.08em] text-[#757575]"
         >
-          Proyecto activo
+          Archivo / Proyecto
         </label>
         <StudioSelect
           id="sidebar-project-select"
@@ -247,13 +247,13 @@ export function Sidebar({
         </div>
       </div>
 
-      {/* Navigation Modules */}
+      {/* Navigation Modules (Figma Light Pages List) */}
       <nav
         aria-label="Módulos del estudio"
-        className="flex-1 space-y-1 overflow-y-auto px-3 py-4"
+        className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-3"
       >
-        <div className="px-2 pb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-zinc-400">
-          Módulos
+        <div className="px-2 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#757575]">
+          Páginas
         </div>
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -269,28 +269,28 @@ export function Sidebar({
               type="button"
               onClick={() => handleSelectNav(item.id)}
               aria-current={isActive ? "page" : undefined}
-              className={`group flex w-full items-center justify-between gap-2.5 rounded-[4px] border px-3 py-2.5 text-left transition-all ${
+              className={`group flex w-full items-center justify-between gap-2 rounded-[6px] border px-2.5 py-2 text-left transition-colors ${
                 isActive
-                  ? "border-white/[0.16] border-l-2 border-l-white bg-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]"
-                  : "border-transparent text-zinc-400 hover:border-white/[0.06] hover:bg-white/[0.04] hover:text-zinc-200"
+                  ? "border-[#BFE3FF] bg-[#E5F4FF] text-[#005BB5]"
+                  : "border-transparent text-[#333333] hover:bg-[#F5F5F5] hover:text-[#1E1E1E]"
               }`}
             >
               <div className="flex min-w-0 items-center gap-2.5">
                 <Icon
                   className={`h-4 w-4 shrink-0 ${
                     isActive
-                      ? "text-white"
-                      : "text-zinc-500 group-hover:text-zinc-300"
+                      ? "text-[#0D99FF]"
+                      : "text-[#808080] group-hover:text-[#333333]"
                   }`}
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
-                  <div className="truncate text-xs font-semibold">
+                  <div className="truncate text-[12px] font-semibold">
                     {item.label}
                   </div>
                   <div
-                    className={`truncate text-[11px] ${
-                      isActive ? "text-zinc-300" : "text-zinc-400"
+                    className={`truncate text-[10.5px] ${
+                      isActive ? "text-[#2E7CC8]" : "text-[#7A7A7A]"
                     }`}
                   >
                     {item.shortHint}
@@ -299,12 +299,12 @@ export function Sidebar({
               </div>
 
               <span
-                className={`shrink-0 rounded-[3px] border px-1.5 py-0.5 font-mono text-[10px] font-medium tabular-nums ${
+                className={`shrink-0 rounded-[4px] border px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums ${
                   item.id === "bible"
-                    ? "border-white/[0.18] bg-white/[0.08] text-zinc-100"
+                    ? "border-[#BFE3FF] bg-[#E5F4FF] text-[#007BE5]"
                     : percent === 100
-                      ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-300"
-                      : "border-white/[0.08] bg-white/[0.03] text-zinc-400"
+                      ? "border-[#BCEAD0] bg-[#E6F9EE] text-[#0F8A47]"
+                      : "border-[#E5E5E5] bg-[#F5F5F5] text-[#666666]"
                 }`}
               >
                 {item.id === "bible" ? "Spec" : `${percent}%`}
@@ -315,13 +315,13 @@ export function Sidebar({
       </nav>
 
       {/* Autosave Footer */}
-      <div className="border-t border-white/[0.08] px-4 py-3">
-        <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+      <div className="border-t border-[#EFEFEF] px-3.5 py-2.5">
+        <div className="flex items-center gap-2 text-[11px] text-[#666666]">
           <CheckCircle2
-            className="h-3.5 w-3.5 shrink-0 text-emerald-400"
+            className="h-3.5 w-3.5 shrink-0 text-[#14AE5C]"
             aria-hidden="true"
           />
-          <span>Guardado automáticamente en navegador</span>
+          <span>Guardado local automático</span>
         </div>
       </div>
     </div>

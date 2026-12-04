@@ -3,16 +3,21 @@ import {
   ArrowDown,
   ArrowUp,
   CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   CircleDashed,
   Clock,
   GitBranch,
   Layers,
+  Minimize2,
+  Maximize2,
   Plus,
   Trash2,
   Users,
   X,
 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { AiAssistBar } from "../components/ui/AiAssistBar.tsx";
 import {
   EmptyPlaceholder,
   FieldLabel,
@@ -23,6 +28,7 @@ import {
   StudioTextarea,
 } from "../components/ui/StudioPrimitives.tsx";
 import { createEntityId } from "../data/templates.ts";
+import { parseFlowScreensAiResponse } from "../utils/aiPromptHelper.ts";
 import type {
   DesignProject,
   RoleFlow,
@@ -80,15 +86,25 @@ interface ScreenRowProps {
   screen: ScreenSpec;
   index: number;
   total: number;
+  isCollapsed: boolean;
+  onToggleCollapse: () => void;
   onChange: (patch: Partial<ScreenSpec>) => void;
   onMove: (direction: -1 | 1) => void;
   onDelete: () => void;
 }
 
+const STATUS_BORDER_ACCENT: Record<ScreenStatus, string> = {
+  pending: "border-l-amber-400/70",
+  defined: "border-l-sky-400/70",
+  validated: "border-l-emerald-400/80",
+};
+
 function ScreenRow({
   screen,
   index,
   total,
+  isCollapsed,
+  onToggleCollapse,
   onChange,
   onMove,
   onDelete,
@@ -140,13 +156,39 @@ function ScreenRow({
   };
 
   return (
-    <article className="border-b border-white/[0.08] py-5 first:pt-2 last:border-b-0">
+    <article
+      className={`mb-3 rounded-[8px] border border-[#E5E5E5] border-l-[3px] bg-[#FAFAFA] px-4 py-3.5 transition-colors hover:border-[#D4D4D4] last:mb-0 ${STATUS_BORDER_ACCENT[screen.status]}`}
+    >
       {/* Screen Header */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-[3px] border border-white/[0.12] bg-white/[0.04] px-1.5 font-mono text-[11px] font-semibold tabular-nums text-zinc-300">
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2 ${
+          isCollapsed ? "" : "mb-4 border-b border-white/[0.07] pb-3"
+        }`}
+      >
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            aria-expanded={!isCollapsed}
+            title={isCollapsed ? "Expandir pantalla" : "Minimizar pantalla"}
+            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[4px] border border-white/[0.12] bg-white/[0.05] text-zinc-300 transition-colors hover:bg-white/[0.12] hover:text-white"
+          >
+            {isCollapsed ? (
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+          </button>
+          <span className="inline-flex h-6 min-w-6 shrink-0 items-center justify-center rounded-[3px] border border-white/[0.12] bg-white/[0.05] px-1.5 font-mono text-[11px] font-semibold tabular-nums text-zinc-300">
             {String(index + 1).padStart(2, "0")}
           </span>
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            className="min-w-0 truncate text-left text-xs font-semibold text-zinc-100 hover:text-white sm:text-sm"
+          >
+            {screen.name.trim() || `Pantalla ${index + 1} (sin nombre)`}
+          </button>
           <button
             type="button"
             onClick={() => onChange({ status: statusMeta.next })}
@@ -157,9 +199,23 @@ function ScreenRow({
             <StatusIcon className="h-3 w-3" aria-hidden="true" />
             {statusMeta.label}
           </button>
+          {isCollapsed ? (
+            <span className="hidden font-mono text-[10px] text-zinc-500 sm:inline">
+              · {screen.keyElements.length} elem. · {screen.states.length} est.
+            </span>
+          ) : null}
         </div>
 
         <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={onToggleCollapse}
+            aria-label={isCollapsed ? "Expandir pantalla" : "Minimizar pantalla"}
+            title={isCollapsed ? "Expandir pantalla" : "Minimizar pantalla"}
+            className="liquid-glass-btn inline-flex h-7 items-center gap-1 px-2 text-[11px]"
+          >
+            {isCollapsed ? "Expandir" : "Minimizar"}
+          </button>
           <button
             type="button"
             onClick={() => onMove(-1)}
@@ -191,6 +247,9 @@ function ScreenRow({
           </button>
         </div>
       </div>
+
+      {isCollapsed ? null : (
+        <>
 
       {/* Name & Purpose */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -345,12 +404,17 @@ function ScreenRow({
           </button>
         </div>
       </div>
+        </>
+      )}
     </article>
   );
 }
 
 export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
   const [selectedRoleId, setSelectedRoleId] = useState<string>("all");
+  const [collapsedScreenIds, setCollapsedScreenIds] = useState<
+    Record<string, boolean>
+  >({});
   const [newFlowRoleId, setNewFlowRoleId] = useState<string>(
     project.brief.roles[0]?.id ?? "custom",
   );
@@ -788,9 +852,24 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
             const displayRoleName =
               matchedBriefRole?.name.trim() || flow.roleName || "Rol general";
 
+            const allScreensCollapsed =
+              flow.screens.length > 0 &&
+              flow.screens.every((screen) => Boolean(collapsedScreenIds[screen.id]));
+
+            const handleToggleAllScreensInFlow = () => {
+              setCollapsedScreenIds((prev) => {
+                const next = { ...prev };
+                for (const screen of flow.screens) {
+                  next[screen.id] = !allScreensCollapsed;
+                }
+                return next;
+              });
+            };
+
             return (
               <SectionCard
                 key={flow.id}
+                collapsible
                 title={flow.category || "Flujo sin título"}
                 badge={
                   <div className="flex flex-wrap items-center gap-2">
@@ -805,6 +884,22 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                 }
                 action={
                   <div className="flex flex-wrap items-center gap-2">
+                    {flow.screens.length > 0 ? (
+                      <button
+                        type="button"
+                        onClick={handleToggleAllScreensInFlow}
+                        className="liquid-glass-btn inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 text-xs font-medium"
+                      >
+                        {allScreensCollapsed ? (
+                          <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        )}
+                        {allScreensCollapsed
+                          ? "Expandir pantallas"
+                          : "Minimizar pantallas"}
+                      </button>
+                    ) : null}
                     <button
                       type="button"
                       onClick={() => handleAddScreen(flow.id)}
@@ -825,6 +920,40 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                   </div>
                 }
               >
+                <AiAssistBar
+                  project={project}
+                  section="flowScreens"
+                  sectionLabel={`Pantallas · ${flow.category || "Flujo"}`}
+                  flowContext={{
+                    roleName: displayRoleName,
+                    category: flow.category || "Flujo general",
+                  }}
+                  parseResponse={parseFlowScreensAiResponse}
+                  onApply={({ screens }) => {
+                    onUpdate((prev) => ({
+                      ...prev,
+                      flows: prev.flows.map((f) =>
+                        f.id === flow.id
+                          ? {
+                              ...f,
+                              screens: [
+                                ...f.screens,
+                                ...screens.map((s) => ({
+                                  id: createEntityId("scr"),
+                                  name: s.name,
+                                  purpose: s.purpose,
+                                  keyElements: s.keyElements,
+                                  states: s.states,
+                                  status: "defined" as const,
+                                })),
+                              ],
+                            }
+                          : f,
+                      ),
+                    }));
+                  }}
+                />
+
                 {/* Editable Flow Category Input */}
                 <div className="mb-5 max-w-md">
                   <FieldLabel
@@ -843,7 +972,7 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                   />
                 </div>
 
-                {/* Screens Stack (De-carded hairline rows) */}
+                {/* Screens Stack (Differentiated collapsible cards) */}
                 {flow.screens.length === 0 ? (
                   <div className="flex flex-col items-center justify-center rounded-[4px] border border-dashed border-white/[0.12] bg-white/[0.02] px-4 py-8 text-center">
                     <p className="text-xs text-zinc-400">
@@ -859,13 +988,20 @@ export function FlowsModule({ project, onUpdate }: FlowsModuleProps) {
                     </button>
                   </div>
                 ) : (
-                  <div className="border-t border-white/[0.08]">
+                  <div>
                     {flow.screens.map((screen, index) => (
                       <ScreenRow
                         key={screen.id}
                         screen={screen}
                         index={index}
                         total={flow.screens.length}
+                        isCollapsed={Boolean(collapsedScreenIds[screen.id])}
+                        onToggleCollapse={() =>
+                          setCollapsedScreenIds((prev) => ({
+                            ...prev,
+                            [screen.id]: !prev[screen.id],
+                          }))
+                        }
                         onChange={(patch) =>
                           handleUpdateScreen(flow.id, screen.id, patch)
                         }

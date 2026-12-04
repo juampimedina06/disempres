@@ -22,6 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { LiveBrandPreview } from "../components/LiveBrandPreview.tsx";
 import {
   ProgressBar,
   ScopeBadge,
@@ -839,6 +840,11 @@ export function BibleModule({ project, onNavigate }: BibleModuleProps) {
               </div>
             </div>
           </header>
+
+          {/* Vista Previa Aplicada (Web y Mobile según alcances) */}
+          <div className="pt-4">
+            <LiveBrandPreview project={project} />
+          </div>
 
           {/* 1. Brief y Estrategia */}
           <section className="print-surface border-b border-white/[0.08] py-8 print:border-b print:border-slate-200 print:py-5">
